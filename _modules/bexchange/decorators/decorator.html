@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.decorators.decorator &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,10 +59,10 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-30</span>
-<span class="kn">import</span> <span class="nn">importlib</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.decorators.decorator&quot;</span><span class="p">)</span>
 
@@ -70,11 +70,11 @@
 <span class="c1"># Decorator</span>
 <div class="viewcode-block" id="decorator">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator">[docs]</a>
-<span class="k">class</span> <span class="nc">decorator</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">decorator</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A decorator is used for modifying a file before it is distributed. Incomming files are not decorated before they are saved. Instead, if that function is</span>
 <span class="sd">    wanted a copy-publisher should be used instead.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Constructor</span>
 <span class="sd">        :param backend: the backend</span>
 <span class="sd">        :param discard_on_none: if this decorator should indicate that the file should be completely removed if decorate is returning None</span>
@@ -86,7 +86,7 @@
     
 <div class="viewcode-block" id="decorator.backend">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator.backend">[docs]</a>
-    <span class="k">def</span> <span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return: the backend</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -95,7 +95,7 @@
 
 <div class="viewcode-block" id="decorator.discard_on_none">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator.discard_on_none">[docs]</a>
-    <span class="k">def</span> <span class="nf">discard_on_none</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">discard_on_none</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Returns if this decorator has been configured to discard file completely when decorator is returning None</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discard_on_none</span></div>
@@ -103,7 +103,7 @@
     
 <div class="viewcode-block" id="decorator.can_return_invalid_file_content">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator.can_return_invalid_file_content">[docs]</a>
-    <span class="k">def</span> <span class="nf">can_return_invalid_file_content</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">can_return_invalid_file_content</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Returns if this decorator can return invalid file content, typically if the decorator modifies</span>
 <span class="sd">        a file in some way that it will not pass basic checks like existing sources etc.</span>
 <span class="sd">        :return: if this decorator can return invalid file content or not</span>
@@ -114,7 +114,7 @@
 
 <div class="viewcode-block" id="decorator.decorate">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator.decorate">[docs]</a>
-    <span class="k">def</span> <span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ino</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ino</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;If this decorator decorates the infile, then a new temporary file will be created and returned.</span>
 <span class="sd">        :param ino: A tempfile.NamedTemporaryFile instance</span>
 <span class="sd">        :returns: A tempfile.NamedTemporaryFile instance</span>
@@ -127,15 +127,15 @@
 <span class="c1"># Example..</span>
 <div class="viewcode-block" id="example_filter">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.example_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">example_filter</span><span class="p">(</span><span class="n">decorator</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">,</span> <span class="n">arg1</span><span class="p">,</span> <span class="n">arg2</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">example_filter</span><span class="p">(</span><span class="n">decorator</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">,</span> <span class="n">arg1</span><span class="p">,</span> <span class="n">arg2</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">example_filter</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">arg1</span><span class="o">=</span><span class="n">arg1</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">arg2</span><span class="o">=</span><span class="n">arg2</span>
     
 <div class="viewcode-block" id="example_filter.decorate">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.example_filter.decorate">[docs]</a>
-    <span class="k">def</span> <span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">inf</span></div>
 </div>
 
@@ -144,10 +144,10 @@
 <span class="c1"># MAX age filter.</span>
 <div class="viewcode-block" id="max_age_filter">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.max_age_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">max_age_filter</span><span class="p">(</span><span class="n">decorator</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">max_age_filter</span><span class="p">(</span><span class="n">decorator</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; MAX age filter that will indicate if file should be removed or not. allow_discard is enforced to True since this is a filter.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">allow_discard</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">,</span> <span class="n">max_acceptable_age</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_acceptable_age_block</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">target_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">allow_discard</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">,</span> <span class="n">max_acceptable_age</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_acceptable_age_block</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">target_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Constructor</span>
 <span class="sd">        :param backend: the backend</span>
 <span class="sd">        :param allow_discard: not used (will be enforced to True)</span>
@@ -161,7 +161,7 @@
     
 <div class="viewcode-block" id="max_age_filter.decorate">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.max_age_filter.decorate">[docs]</a>
-    <span class="k">def</span> <span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Will  use the metadata to know if the file should be filtered or not.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_acceptable_age</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_acceptable_age_block</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -198,11 +198,11 @@
 <span class="c1">#</span>
 <div class="viewcode-block" id="decorator_manager">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">decorator_manager</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">decorator_manager</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The manager for creating decorators used within bexchange. If a class extends the decorator</span>
 <span class="sd">    class it can be created by invoking decorator_manager.create(&quot;module....class name&quot;, arguments as a list) </span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">pass</span>
@@ -210,7 +210,7 @@
 <div class="viewcode-block" id="decorator_manager.create">
 <a class="viewcode-back" href="../../../api/bexchange.decorators.html#bexchange.decorators.decorator.decorator_manager.create">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">discard_on_none</span><span class="p">,</span> <span class="n">can_return_invalid_file_content</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an instance of clz with specified arguments</span>
 <span class="sd">        :param clz: class name specified as &lt;module&gt;.&lt;classname&gt;</span>
 <span class="sd">        :param discard_on_none: If decorate returns None, then this file should be discarded.</span>
@@ -232,9 +232,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -242,13 +242,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -264,7 +264,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

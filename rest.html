@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>REST interface &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=2bf1fcf8" />
     
     <script src="_static/documentation_options.js?v=2709fde1"></script>
-    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="genindex.html" />
@@ -18,7 +18,7 @@
     <link rel="next" title="ZeroMQ interface" href="zeromq.html" />
     <link rel="prev" title="Command line tools" href="commandline.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -105,10 +105,10 @@ provider per header:</p>
 <p>If you are using a different language than python and want to create messages then you will have to implement your own signature handling.
 The implementation in baltrad-exchange are using PyCryptodome and is straight forward without any extra meta-information in the data to be signed
 and should be quite easy to implement in a different language.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">Cryptodome.PublicKey</span> <span class="kn">import</span> <span class="n">DSA</span><span class="p">,</span> <span class="n">RSA</span>
-<span class="kn">from</span> <span class="nn">Cryptodome.Signature</span> <span class="kn">import</span> <span class="n">DSS</span><span class="p">,</span> <span class="n">pkcs1_15</span>
-<span class="kn">from</span> <span class="nn">Cryptodome.Hash</span> <span class="kn">import</span> <span class="n">SHA256</span>
-<span class="kn">import</span> <span class="nn">base64</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">Cryptodome.PublicKey</span><span class="w"> </span><span class="kn">import</span> <span class="n">DSA</span><span class="p">,</span> <span class="n">RSA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Cryptodome.Signature</span><span class="w"> </span><span class="kn">import</span> <span class="n">DSS</span><span class="p">,</span> <span class="n">pkcs1_15</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Cryptodome.Hash</span><span class="w"> </span><span class="kn">import</span> <span class="n">SHA256</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
 
 <span class="n">key</span> <span class="o">=</span> <span class="n">DSA</span><span class="o">.</span><span class="n">importKey</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">&quot;mydsakey.private&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
 <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;This is a message to sign&quot;</span>
@@ -228,7 +228,7 @@ provider per header:</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -268,7 +268,7 @@ provider per header:</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -276,13 +276,13 @@ provider per header:</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -303,7 +303,7 @@ provider per header:</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

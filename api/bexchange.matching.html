@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>bexchange.matching package &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../genindex.html" />
@@ -18,7 +18,7 @@
     <link rel="next" title="bexchange.naming package" href="bexchange.naming.html" />
     <link rel="prev" title="bexchange.decorators package" href="bexchange.decorators.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -54,12 +54,12 @@
 <span id="bexchange-matching-filters-module"></span><h2>bexchange.matching.filters module<a class="headerlink" href="#module-bexchange.matching.filters" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.always_filter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">always_filter</span></span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#always_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.always_filter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">always_filter</span></span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#always_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.always_filter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.matching.filters.node_filter" title="bexchange.matching.filters.node_filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">node_filter</span></code></a></p>
 <p>always filter for returning true</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.always_filter.from_value">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#always_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.always_filter.from_value" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#always_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.always_filter.from_value" title="Link to this definition">¶</a></dt>
 <dd><dl class="simple">
 <dt>Used to create a not filter from a dictionary containing the information about this not filter. Format is:</dt><dd><p>{“filter_type”: “always_filter”}</p>
 </dd>
@@ -76,7 +76,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.always_filter.name_repr">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#always_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.always_filter.name_repr" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#always_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.always_filter.name_repr" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the name of this filter
 :return: name of this filter</p>
 </dd></dl>
@@ -92,12 +92,12 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.and_filter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">and_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">childs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#and_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.and_filter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">and_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">childs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#and_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.and_filter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.matching.filters.node_filter" title="bexchange.matching.filters.node_filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">node_filter</span></code></a></p>
 <p>and filter for combining several different expressions</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.and_filter.from_value">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#and_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.and_filter.from_value" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#and_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.and_filter.from_value" title="Link to this definition">¶</a></dt>
 <dd><dl class="simple">
 <dt>Used to create an and filter from a dictionary containing the information about this and filter. Format is:</dt><dd><dl class="simple">
 <dt>{“filter_type”: “and_filter”,</dt><dd><p>“value”: []}</p>
@@ -117,7 +117,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.and_filter.name_repr">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#and_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.and_filter.name_repr" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#and_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.and_filter.name_repr" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the name of this filter
 :return: name of this filter</p>
 </dd></dl>
@@ -133,12 +133,12 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.attribute_filter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">attribute_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#attribute_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.attribute_filter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">attribute_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#attribute_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.attribute_filter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.matching.filters.node_filter" title="bexchange.matching.filters.node_filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">node_filter</span></code></a></p>
 <p>an attribute filter that is used to match a specific attribute against a value.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.attribute_filter.from_value">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#attribute_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.attribute_filter.from_value" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#attribute_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.attribute_filter.from_value" title="Link to this definition">¶</a></dt>
 <dd><dl class="simple">
 <dt>Used to create an attribute filter from a dictionary containing the information about this attribute filter. Format is:</dt><dd><dl class="simple">
 <dt>{“filter_type”: “attribute_filter”,</dt><dd><p>“name”: “_bdb/source_name”,
@@ -161,7 +161,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.attribute_filter.name_repr">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#attribute_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.attribute_filter.name_repr" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#attribute_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.attribute_filter.name_repr" title="Link to this definition">¶</a></dt>
 <dd><p>Name of this class</p>
 </dd></dl>
 
@@ -176,7 +176,7 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.filter_manager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">filter_manager</span></span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#filter_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.filter_manager" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">filter_manager</span></span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#filter_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.filter_manager" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>The filter manager is used to create a filter from a dictionary or json entry</p>
 <dl class="py method">
@@ -215,8 +215,31 @@
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="bexchange.matching.filters.group_filter">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">group_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#group_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.group_filter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#bexchange.matching.filters.node_filter" title="bexchange.matching.filters.node_filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">node_filter</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="bexchange.matching.filters.group_filter.from_value">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#group_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.group_filter.from_value" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bexchange.matching.filters.group_filter.name_repr">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#group_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.group_filter.name_repr" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bexchange.matching.filters.group_filter.to_xpr">
+<span class="sig-name descname"><span class="pre">to_xpr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#group_filter.to_xpr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.group_filter.to_xpr" title="Link to this definition">¶</a></dt>
+<dd><p>Translates a filter object to a list of expression symbols
+:return: a list of symbols</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.node_filter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">node_filter</span></span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#node_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.node_filter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">node_filter</span></span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#node_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.node_filter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.node_filter.to_xpr">
@@ -229,12 +252,12 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.not_filter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">not_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#not_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.not_filter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">not_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#not_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.not_filter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.matching.filters.node_filter" title="bexchange.matching.filters.node_filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">node_filter</span></code></a></p>
 <p>not filter for negating an expression</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.not_filter.from_value">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#not_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.not_filter.from_value" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#not_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.not_filter.from_value" title="Link to this definition">¶</a></dt>
 <dd><dl class="simple">
 <dt>Used to create a not filter from a dictionary containing the information about this not filter. Format is:</dt><dd><dl class="simple">
 <dt>{“filter_type”: “not_filter”,</dt><dd><p>“value”: …}</p>
@@ -254,7 +277,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.not_filter.name_repr">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#not_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.not_filter.name_repr" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#not_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.not_filter.name_repr" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the name of this filter
 :return: name of this filter</p>
 </dd></dl>
@@ -270,12 +293,12 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.filters.or_filter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">or_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">childs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#or_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.or_filter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.filters.</span></span><span class="sig-name descname"><span class="pre">or_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">childs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#or_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.or_filter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.matching.filters.node_filter" title="bexchange.matching.filters.node_filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">node_filter</span></code></a></p>
 <p>or filter for combining several different expressions</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.or_filter.from_value">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#or_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.or_filter.from_value" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#or_filter.from_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.or_filter.from_value" title="Link to this definition">¶</a></dt>
 <dd><dl class="simple">
 <dt>Used to create an or filter from a dictionary containing the information about this or filter. Format is:</dt><dd><dl class="simple">
 <dt>{“filter_type”: “or_filter”,</dt><dd><p>“value”: [….]}</p>
@@ -295,7 +318,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.filters.or_filter.name_repr">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#or_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.or_filter.name_repr" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/filters.html#or_filter.name_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.filters.or_filter.name_repr" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the name of this filter
 :return: name of this filter</p>
 </dd></dl>
@@ -314,7 +337,7 @@
 <span id="bexchange-matching-metadata-matcher-module"></span><h2>bexchange.matching.metadata_matcher module<a class="headerlink" href="#module-bexchange.matching.metadata_matcher" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.matching.metadata_matcher.metadata_matcher">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.metadata_matcher.</span></span><span class="sig-name descname"><span class="pre">metadata_matcher</span></span><a class="reference internal" href="../_modules/bexchange/matching/metadata_matcher.html#metadata_matcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.metadata_matcher.metadata_matcher" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.matching.metadata_matcher.</span></span><span class="sig-name descname"><span class="pre">metadata_matcher</span></span><a class="reference internal" href="../_modules/bexchange/matching/metadata_matcher.html#metadata_matcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.metadata_matcher.metadata_matcher" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Used for matching metadata against an expression</p>
 <dl class="py method">
@@ -327,6 +350,11 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.metadata_matcher.metadata_matcher.eq">
 <span class="sig-name descname"><span class="pre">eq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lhs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/metadata_matcher.html#metadata_matcher.eq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.metadata_matcher.metadata_matcher.eq" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bexchange.matching.metadata_matcher.metadata_matcher.find_group_nodes">
+<span class="sig-name descname"><span class="pre">find_group_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/metadata_matcher.html#metadata_matcher.find_group_nodes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.metadata_matcher.metadata_matcher.find_group_nodes" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -355,6 +383,11 @@
 :param ttype: The type we are looking for
 :return: the value if found</p>
 </dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bexchange.matching.metadata_matcher.metadata_matcher.group">
+<span class="sig-name descname"><span class="pre">group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrapped_inner</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/matching/metadata_matcher.html#metadata_matcher.group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.matching.metadata_matcher.metadata_matcher.group" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.matching.metadata_matcher.metadata_matcher.in_">
@@ -424,7 +457,7 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -457,6 +490,12 @@
 <li><a class="reference internal" href="#bexchange.matching.filters.filter_manager.to_xpr"><code class="docutils literal notranslate"><span class="pre">filter_manager.to_xpr()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#bexchange.matching.filters.group_filter"><code class="docutils literal notranslate"><span class="pre">group_filter</span></code></a><ul>
+<li><a class="reference internal" href="#bexchange.matching.filters.group_filter.from_value"><code class="docutils literal notranslate"><span class="pre">group_filter.from_value()</span></code></a></li>
+<li><a class="reference internal" href="#bexchange.matching.filters.group_filter.name_repr"><code class="docutils literal notranslate"><span class="pre">group_filter.name_repr()</span></code></a></li>
+<li><a class="reference internal" href="#bexchange.matching.filters.group_filter.to_xpr"><code class="docutils literal notranslate"><span class="pre">group_filter.to_xpr()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#bexchange.matching.filters.node_filter"><code class="docutils literal notranslate"><span class="pre">node_filter</span></code></a><ul>
 <li><a class="reference internal" href="#bexchange.matching.filters.node_filter.to_xpr"><code class="docutils literal notranslate"><span class="pre">node_filter.to_xpr()</span></code></a></li>
 </ul>
@@ -479,9 +518,11 @@
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher"><code class="docutils literal notranslate"><span class="pre">metadata_matcher</span></code></a><ul>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.and_"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.and_()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.eq"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.eq()</span></code></a></li>
+<li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.find_group_nodes"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.find_group_nodes()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.find_plain"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.find_plain()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.find_source"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.find_source()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.find_value"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.find_value()</span></code></a></li>
+<li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.group"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.group()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.in_"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.in_()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.init_evaluator"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.init_evaluator()</span></code></a></li>
 <li><a class="reference internal" href="#bexchange.matching.metadata_matcher.metadata_matcher.like"><code class="docutils literal notranslate"><span class="pre">metadata_matcher.like()</span></code></a></li>
@@ -516,7 +557,7 @@
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -524,13 +565,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -553,7 +594,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

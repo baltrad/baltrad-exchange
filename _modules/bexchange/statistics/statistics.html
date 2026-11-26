@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.statistics.statistics &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,12 +59,12 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2022-11-29</span>
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">abstractmethod</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">datetime</span>
-<span class="kn">import</span> <span class="nn">json</span><span class="o">,</span> <span class="nn">re</span>
-<span class="kn">from</span> <span class="nn">bexchange.db.sqldatabase</span> <span class="kn">import</span> <span class="n">statistics</span><span class="p">,</span> <span class="n">statentry</span>
-<span class="kn">from</span> <span class="nn">bexchange</span> <span class="kn">import</span> <span class="n">util</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.db.sqldatabase</span><span class="w"> </span><span class="kn">import</span> <span class="n">statistics</span><span class="p">,</span> <span class="n">statentry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span>
 
 <span class="n">RE_DTFILTER_PATTERN</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(datetime|entrytime|optime|delay)\s*([&lt;&gt;!=]+)\s*([0-9:\-T\.]+)\s*$&quot;</span><span class="p">)</span>
 
@@ -72,10 +72,10 @@
 
 <div class="viewcode-block" id="simple_stat_plugin">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.simple_stat_plugin">[docs]</a>
-<span class="k">class</span> <span class="nc">simple_stat_plugin</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">simple_stat_plugin</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Simple statistics plugin that will call the stat mgrs increment function</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spid</span><span class="p">,</span> <span class="n">sptype</span><span class="p">,</span> <span class="n">statmgr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spid</span><span class="p">,</span> <span class="n">sptype</span><span class="p">,</span> <span class="n">statmgr</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Constructor</span>
 <span class="sd">        :param spid: The statistics plugin id</span>
 <span class="sd">        :param sptype: The type. Either add == only add entries to statentry, count == only update count or both == do both</span>
@@ -95,7 +95,7 @@
 
 <div class="viewcode-block" id="simple_stat_plugin.increment">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.simple_stat_plugin.increment">[docs]</a>
-    <span class="k">def</span> <span class="nf">increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Calls the statistics managers increment method</span>
 <span class="sd">        :param origin: The origin</span>
 <span class="sd">        :param meta: The metadata</span>
@@ -106,17 +106,17 @@
 
 <div class="viewcode-block" id="statistics_manager">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">statistics_manager</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">statistics_manager</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; The statistics manager. Will create and register the statistics plugin</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">db</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">db</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sqldatabase</span> <span class="o">=</span> <span class="n">db</span>
 
 <div class="viewcode-block" id="statistics_manager.sqldatabase">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.sqldatabase">[docs]</a>
-    <span class="k">def</span> <span class="nf">sqldatabase</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sqldatabase</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the sqlalchemy database instance used</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -125,7 +125,7 @@
 
 <div class="viewcode-block" id="statistics_manager.list_statistic_ids">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.list_statistic_ids">[docs]</a>
-    <span class="k">def</span> <span class="nf">list_statistic_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nid</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_statistic_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nid</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :returns the list of available ids</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -144,7 +144,7 @@
 
 <div class="viewcode-block" id="statistics_manager.parse_filter">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.parse_filter">[docs]</a>
-    <span class="k">def</span> <span class="nf">parse_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parsestr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parsestr</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">tokens</span> <span class="o">=</span> <span class="n">parsestr</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;&amp;&amp;&quot;</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">dtstr</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">:</span>
@@ -173,7 +173,7 @@
 
 <div class="viewcode-block" id="statistics_manager.get_statistics_entries">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.get_statistics_entries">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_statistics_entries</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nid</span><span class="p">,</span> <span class="n">querydata</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_statistics_entries</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nid</span><span class="p">,</span> <span class="n">querydata</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the statistic entries for the specified post, origin and source_name&quot;&quot;&quot;</span>
         <span class="n">spid</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">origin</span> <span class="o">=</span> <span class="kc">None</span>
@@ -227,7 +227,7 @@
 
 <div class="viewcode-block" id="statistics_manager.get_statistics">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.get_statistics">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_statistics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nid</span><span class="p">,</span> <span class="n">querydata</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_statistics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nid</span><span class="p">,</span> <span class="n">querydata</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the statistics for the specified post, origin and source_name&quot;&quot;&quot;</span>
         <span class="n">entries</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_statistics_entries</span><span class="p">(</span><span class="n">nid</span><span class="p">,</span> <span class="n">querydata</span><span class="p">)</span>
         <span class="n">jslist</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">json_repr</span><span class="p">()</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">]</span>
@@ -236,7 +236,7 @@
 
 <div class="viewcode-block" id="statistics_manager.cleanup_statentry">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.cleanup_statentry">[docs]</a>
-    <span class="k">def</span> <span class="nf">cleanup_statentry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cleanup_statentry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
         <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
         <span class="n">maxage</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">age</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sqldatabase</span><span class="o">.</span><span class="n">cleanup_statentries</span><span class="p">(</span><span class="n">maxage</span><span class="p">)</span></div>
@@ -244,7 +244,7 @@
 
 <div class="viewcode-block" id="statistics_manager.vacuum">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.vacuum">[docs]</a>
-    <span class="k">def</span> <span class="nf">vacuum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">retries</span><span class="p">,</span> <span class="n">retrysec</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">vacuum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">retries</span><span class="p">,</span> <span class="n">retrysec</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_sqldatabase</span><span class="o">.</span><span class="n">vacuum</span><span class="p">(</span><span class="n">retries</span><span class="p">,</span> <span class="n">retrysec</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
@@ -253,7 +253,7 @@
 
 <div class="viewcode-block" id="statistics_manager.increment">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.increment">[docs]</a>
-    <span class="k">def</span> <span class="nf">increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spid</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">save_post</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">increment_counter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">optime</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">optime_info</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spid</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">save_post</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">increment_counter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">optime</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">optime_info</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Increments a counter that is defined by:</span>
 <span class="sd">        :param spid: The id used to identify this statistics post</span>
 <span class="sd">        :param orgin: the origin (may be null, indicating unknown origin)</span>
@@ -289,7 +289,7 @@
 <div class="viewcode-block" id="statistics_manager.plugin_from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.plugin_from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">plugin_from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">,</span> <span class="n">statmgr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plugin_from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">,</span> <span class="n">statmgr</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a stat plugin from the configuration</span>
 <span class="sd">        :param conf: The config as a dictionary</span>
 <span class="sd">        :param statmgr: The statistics manager to use</span>
@@ -310,7 +310,7 @@
 <div class="viewcode-block" id="statistics_manager.plugins_from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.statistics.html#bexchange.statistics.statistics.statistics_manager.plugins_from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">plugins_from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">,</span> <span class="n">statmgr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plugins_from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">,</span> <span class="n">statmgr</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a stat plugin from the configuration</span>
 <span class="sd">        :param conf: The config as a dictionary</span>
 <span class="sd">        :param statmgr: The statistics manager to use</span>
@@ -331,9 +331,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -341,13 +341,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -363,7 +363,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

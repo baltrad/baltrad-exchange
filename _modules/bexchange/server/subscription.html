@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.server.subscription &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,20 +59,20 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2022-10-25</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching</span> <span class="kn">import</span> <span class="n">filters</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching.filters</span> <span class="kn">import</span> <span class="n">filter_manager</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching</span> <span class="kn">import</span> <span class="n">filters</span><span class="p">,</span> <span class="n">metadata_matcher</span>
-<span class="kn">from</span> <span class="nn">bexchange.statistics.statistics</span> <span class="kn">import</span> <span class="n">statistics_manager</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">filters</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">filters</span><span class="p">,</span> <span class="n">metadata_matcher</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.statistics.statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">statistics_manager</span>
 
-<span class="kn">import</span> <span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.server.subscription&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="source_barrier">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.source_barrier">[docs]</a>
-<span class="k">class</span> <span class="nc">source_barrier</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operation</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">source_barrier</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operation</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">operation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;allow&quot;</span><span class="p">]:</span>
@@ -89,7 +89,7 @@
 <div class="viewcode-block" id="source_barrier.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.source_barrier.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Creates a source barrier from the configuration</span>
 <span class="sd">            {&quot;operation&quot;:&quot;block&quot;, </span>
 <span class="sd">             &quot;type&quot;:&quot;dir&quot;, </span>
@@ -103,7 +103,7 @@
 
 <div class="viewcode-block" id="source_barrier.is_allowed">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.source_barrier.is_allowed">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_allowed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bdb_source_name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_allowed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bdb_source_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Returns True if the source should be allowed through the barrier or not</span>
 <span class="sd">        :param bdb_source_name: the source name for the file</span>
 <span class="sd">        :return: True if allowed passage, otherwise False</span>
@@ -121,7 +121,7 @@
 
 <div class="viewcode-block" id="source_barrier.exists">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.source_barrier.exists">[docs]</a>
-    <span class="k">def</span> <span class="nf">exists</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source_name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exists</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Returns if the source_name exists in the set of blocked/allowed nodes</span>
 <span class="sd">        :param source_name: The source</span>
 <span class="sd">        :return: If source name exists</span>
@@ -136,8 +136,8 @@
 
 <div class="viewcode-block" id="subscription">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription">[docs]</a>
-<span class="k">class</span> <span class="nc">subscription</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storages</span><span class="p">,</span> <span class="n">subscription_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">source_barrier</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ifilter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_duplicates</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">allowed_ids</span><span class="o">=</span><span class="p">[]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">subscription</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storages</span><span class="p">,</span> <span class="n">subscription_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">source_barrier</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ifilter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_duplicates</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">allowed_ids</span><span class="o">=</span><span class="p">[]):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param storages: List of storage names</span>
 <span class="sd">        :param subscription_id: Id this subscription should be identified if tunneling</span>
@@ -158,7 +158,7 @@
 
 <div class="viewcode-block" id="subscription.storages">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.storages">[docs]</a>
-    <span class="k">def</span> <span class="nf">storages</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">storages</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the storage names</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -167,7 +167,7 @@
     
 <div class="viewcode-block" id="subscription.id">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.id">[docs]</a>
-    <span class="k">def</span> <span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the subscription id (or None if there is none)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -176,7 +176,7 @@
     
 <div class="viewcode-block" id="subscription.isactive">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.isactive">[docs]</a>
-    <span class="k">def</span> <span class="nf">isactive</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isactive</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return if this subscription is active or not</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -185,7 +185,7 @@
     
 <div class="viewcode-block" id="subscription.setactive">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.setactive">[docs]</a>
-    <span class="k">def</span> <span class="nf">setactive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">active</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setactive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">active</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Sets this subscription active or not</span>
 <span class="sd">        :param active: If subscription should be set to active or not</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -194,7 +194,7 @@
     
 <div class="viewcode-block" id="subscription.source_barrier">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.source_barrier">[docs]</a>
-    <span class="k">def</span> <span class="nf">source_barrier</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_barrier</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the source_barrier</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -204,7 +204,7 @@
 
 <div class="viewcode-block" id="subscription.filter">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.filter">[docs]</a>
-    <span class="k">def</span> <span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -213,7 +213,7 @@
     
 <div class="viewcode-block" id="subscription.allow_duplicates">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.allow_duplicates">[docs]</a>
-    <span class="k">def</span> <span class="nf">allow_duplicates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">allow_duplicates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return if duplicates are handled by this subscription or not</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -222,7 +222,7 @@
     
 <div class="viewcode-block" id="subscription.allowed_ids">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.allowed_ids">[docs]</a>
-    <span class="k">def</span> <span class="nf">allowed_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">allowed_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the nodenames</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -231,7 +231,7 @@
 
 <div class="viewcode-block" id="subscription.filter_matching">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.filter_matching">[docs]</a>
-    <span class="k">def</span> <span class="nf">filter_matching</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter_matching</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Matches the meta against the filter.</span>
 <span class="sd">        :param meta: The metadata</span>
 <span class="sd">        :return True if filter is None or if metadata matches the filter.</span>
@@ -244,7 +244,7 @@
        
 <div class="viewcode-block" id="subscription.set_statistics_plugins">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.set_statistics_plugins">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_statistics_plugins</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugins</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_statistics_plugins</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugins</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_statistics_plugins</span> <span class="o">=</span> <span class="n">plugins</span></div>
@@ -252,7 +252,7 @@
 
 <div class="viewcode-block" id="subscription.get_statistics_plugins">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription.get_statistics_plugins">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_statistics_plugins</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_statistics_plugins</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; </span>
 <span class="sd">        :returns the stat plugins belonging to this subscription</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -263,14 +263,14 @@
 
 <div class="viewcode-block" id="subscription_manager">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">subscription_manager</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">subscription_manager</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span>
 
 <div class="viewcode-block" id="subscription_manager.create_subscription">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription_manager.create_subscription">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">create_subscription</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storages</span><span class="p">,</span> <span class="n">subscription_id</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">source_barrier</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">,</span> <span class="n">allow_duplicates</span><span class="p">,</span> <span class="n">allowed_ids</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_subscription</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storages</span><span class="p">,</span> <span class="n">subscription_id</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">source_barrier</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">,</span> <span class="n">allow_duplicates</span><span class="p">,</span> <span class="n">allowed_ids</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a subscription instance</span>
 <span class="sd">        :param storages: List of storage names</span>
 <span class="sd">        :param subscription_id: Subscription id</span>
@@ -286,7 +286,7 @@
 <div class="viewcode-block" id="subscription_manager.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.subscription.subscription_manager.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
         <span class="n">filter_manager</span> <span class="o">=</span> <span class="n">filters</span><span class="o">.</span><span class="n">filter_manager</span><span class="p">()</span>
         <span class="n">storages</span><span class="o">=</span><span class="p">[]</span>
         <span class="n">subscription_id</span><span class="o">=</span><span class="kc">None</span>
@@ -345,9 +345,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -355,13 +355,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -377,7 +377,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

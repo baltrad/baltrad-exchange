@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.client.cfgcmd &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,33 +59,33 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">print_function</span>        
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">print_function</span>        
 
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">abstractmethod</span><span class="p">,</span> <span class="n">ABCMeta</span>
-<span class="kn">import</span> <span class="nn">abc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span><span class="p">,</span> <span class="n">ABCMeta</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
 
-<span class="kn">import</span> <span class="nn">json</span><span class="o">,</span> <span class="nn">tarfile</span>
-<span class="kn">import</span> <span class="nn">os</span><span class="o">,</span> <span class="nn">sys</span><span class="o">,</span> <span class="nn">re</span>
-<span class="kn">import</span> <span class="nn">socket</span>
-<span class="kn">import</span> <span class="nn">urllib.parse</span> <span class="k">as</span> <span class="nn">urlparse</span>
-<span class="kn">import</span> <span class="nn">datetime</span><span class="o">,</span><span class="nn">time</span>
-<span class="kn">import</span> <span class="nn">subprocess</span>
-<span class="kn">from</span> <span class="nn">tempfile</span> <span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">tarfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">urlparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="o">,</span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
 
-<span class="kn">from</span> <span class="nn">http</span> <span class="kn">import</span> <span class="n">client</span> <span class="k">as</span> <span class="n">httplibclient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">http</span><span class="w"> </span><span class="kn">import</span> <span class="n">client</span> <span class="k">as</span> <span class="n">httplibclient</span>
 
 <span class="c1"># This should always be available</span>
-<span class="kn">from</span> <span class="nn">bexchange</span> <span class="kn">import</span> <span class="n">config</span>
-<span class="kn">from</span> <span class="nn">bexchange.odimutil</span> <span class="kn">import</span> <span class="n">metadata_helper</span>
-<span class="kn">from</span> <span class="nn">bexchange.server</span> <span class="kn">import</span> <span class="n">sqlbackend</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching.filters</span> <span class="kn">import</span> <span class="n">filter_manager</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching.metadata_matcher</span> <span class="kn">import</span> <span class="n">metadata_matcher</span>
-<span class="kn">from</span> <span class="nn">baltrad.bdbcommon</span> <span class="kn">import</span> <span class="n">oh5</span>
-<span class="kn">from</span> <span class="nn">bexchange.net</span> <span class="kn">import</span> <span class="n">dexutils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.odimutil</span><span class="w"> </span><span class="kn">import</span> <span class="n">metadata_helper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqlbackend</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching.metadata_matcher</span><span class="w"> </span><span class="kn">import</span> <span class="n">metadata_matcher</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon</span><span class="w"> </span><span class="kn">import</span> <span class="n">oh5</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.net</span><span class="w"> </span><span class="kn">import</span> <span class="n">dexutils</span>
 
-<span class="kn">from</span> <span class="nn">baltradcrypto</span> <span class="kn">import</span> <span class="n">crypto</span>
-<span class="kn">from</span> <span class="nn">baltradcrypto.crypto</span> <span class="kn">import</span> <span class="n">keyczarcrypto</span>
-<span class="kn">from</span> <span class="nn">baltradutils</span> <span class="kn">import</span> <span class="n">resources</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltradcrypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">crypto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltradcrypto.crypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">keyczarcrypto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltradutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
 
 <span class="c1"># Default configuration file.</span>
 <span class="n">DEFAULT_CONFIG</span> <span class="o">=</span> <span class="s2">&quot;/etc/baltrad/exchange/etc/baltrad-exchange.properties&quot;</span>
@@ -95,13 +95,13 @@
 
 <div class="viewcode-block" id="ExecutionError">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.ExecutionError">[docs]</a>
-<span class="k">class</span> <span class="nc">ExecutionError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExecutionError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
     <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="read_config">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.read_config">[docs]</a>
-<span class="k">def</span> <span class="nf">read_config</span><span class="p">(</span><span class="n">conffile</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_config</span><span class="p">(</span><span class="n">conffile</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">conffile</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">&quot;configuration file not specified&quot;</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
@@ -112,7 +112,7 @@
 
 <div class="viewcode-block" id="Command">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.Command">[docs]</a>
-<span class="k">class</span> <span class="nc">Command</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Command</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;command-line client command interface</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">__metaclass__</span> <span class="o">=</span> <span class="n">ABCMeta</span>
@@ -120,14 +120,14 @@
 <div class="viewcode-block" id="Command.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.Command.update_optionparser">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
     
 <div class="viewcode-block" id="Command.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.Command.execute">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;execute this command</span>
 
 <span class="sd">        :param opts: options passed from command line</span>
@@ -136,13 +136,13 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Command.get_implementation_by_name">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.Command.get_implementation_by_name">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_implementation_by_name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_implementation_by_name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get an implementing class by name</span>
 
 <span class="sd">        the implementing class is looked up from &#39;bexchange.config.commands&#39;</span>
@@ -163,17 +163,17 @@
 <div class="viewcode-block" id="Command.get_commands">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.Command.get_commands">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_commands</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_commands</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">resources</span><span class="o">.</span><span class="n">get_entry_map</span><span class="p">(</span><span class="s2">&quot;bexchange.config.commands&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span></div>
 </div>
 
 
 <div class="viewcode-block" id="CreateKeys">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateKeys">[docs]</a>
-<span class="k">class</span> <span class="nc">CreateKeys</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreateKeys</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
 <div class="viewcode-block" id="CreateKeys.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateKeys.update_optionparser">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
             <span class="s2">&quot;--type&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;crypto&quot;</span><span class="p">,</span>
             <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Library to use for generating key-pair to create. Default: crypto (which is the internal key handling). Other libraries can be keyczar &quot;</span><span class="p">)</span>
@@ -194,7 +194,7 @@
     
 <div class="viewcode-block" id="CreateKeys.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateKeys.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">nodename</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Must specify --nodename&quot;</span><span class="p">)</span>
         
@@ -208,7 +208,7 @@
 
 <div class="viewcode-block" id="CreateKeys.create_crypto_key">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateKeys.create_crypto_key">[docs]</a>
-    <span class="k">def</span> <span class="nf">create_crypto_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_crypto_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">encryption</span> <span class="o">!=</span> <span class="s2">&quot;dsa&quot;</span> <span class="ow">and</span> <span class="n">opts</span><span class="o">.</span><span class="n">encryption</span> <span class="o">!=</span> <span class="s2">&quot;rsa&quot;</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Only supported encryption are dsa or rsa when using internal crypto&quot;</span><span class="p">)</span>
             <span class="k">return</span>
@@ -230,7 +230,7 @@
 
 <div class="viewcode-block" id="CreateKeys.createdir">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateKeys.createdir">[docs]</a>
-    <span class="k">def</span> <span class="nf">createdir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">createdir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
             <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
         <span class="k">elif</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
@@ -239,7 +239,7 @@
 
 <div class="viewcode-block" id="CreateKeys.create_keyczar_keys">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateKeys.create_keyczar_keys">[docs]</a>
-    <span class="k">def</span> <span class="nf">create_keyczar_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_keyczar_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">encryption</span> <span class="o">!=</span> <span class="s2">&quot;dsa&quot;</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Only supported encryption is dsa for keyczar crypto&quot;</span><span class="p">)</span>
             <span class="k">return</span>
@@ -265,10 +265,10 @@
 
 <div class="viewcode-block" id="TestFilter">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.TestFilter">[docs]</a>
-<span class="k">class</span> <span class="nc">TestFilter</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestFilter</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
 <div class="viewcode-block" id="TestFilter.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.TestFilter.update_optionparser">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="n">usg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_usage</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
         <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -310,7 +310,7 @@
 
 <div class="viewcode-block" id="TestFilter.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.TestFilter.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">odim_source</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">sources</span> <span class="o">=</span> <span class="n">oh5</span><span class="o">.</span><span class="n">Source</span><span class="o">.</span><span class="n">from_rave_xml</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
         <span class="n">source_manager</span> <span class="o">=</span> <span class="n">sqlbackend</span><span class="o">.</span><span class="n">SqlAlchemySourceManager</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">dburi</span><span class="p">)</span>
@@ -356,10 +356,10 @@
 
 <div class="viewcode-block" id="CreatePublication">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreatePublication">[docs]</a>
-<span class="k">class</span> <span class="nc">CreatePublication</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreatePublication</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
 <div class="viewcode-block" id="CreatePublication.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreatePublication.update_optionparser">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="n">usg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_usage</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
         <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -404,7 +404,7 @@
 
 <div class="viewcode-block" id="CreatePublication.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreatePublication.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="n">cfg</span> <span class="o">=</span> <span class="n">read_config</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">conf</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">template</span><span class="p">):</span>
@@ -487,10 +487,10 @@
 
 <div class="viewcode-block" id="CreateSubscription">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateSubscription">[docs]</a>
-<span class="k">class</span> <span class="nc">CreateSubscription</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreateSubscription</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
 <div class="viewcode-block" id="CreateSubscription.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateSubscription.update_optionparser">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="n">usg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_usage</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
         <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -524,7 +524,7 @@
 
 <div class="viewcode-block" id="CreateSubscription.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateSubscription.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="n">cfg</span> <span class="o">=</span> <span class="n">read_config</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">conf</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">template</span><span class="p">):</span>
@@ -622,7 +622,7 @@
 
 <div class="viewcode-block" id="CreateSubscription.README">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.CreateSubscription.README">[docs]</a>
-    <span class="k">def</span> <span class="nf">README</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodename</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">README</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodename</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">&quot;&quot;&quot;Origin: </span><span class="si">%s</span>
 <span class="s2">Created: </span><span class="si">%s</span>
 
@@ -639,10 +639,10 @@
 
 <div class="viewcode-block" id="SendDexKey">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.SendDexKey">[docs]</a>
-<span class="k">class</span> <span class="nc">SendDexKey</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SendDexKey</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
 <div class="viewcode-block" id="SendDexKey.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.SendDexKey.update_optionparser">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="n">usg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_usage</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
         <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -676,7 +676,7 @@
 
 <div class="viewcode-block" id="SendDexKey.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.SendDexKey.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">pubkey</span><span class="p">):</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Must provide a valid dex public key&quot;</span><span class="p">);</span>
             <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -687,7 +687,7 @@
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;You shouldn&#39;t provide the private key&quot;</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;You shouldn&#39;t provide the private key&quot;</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="kn">import</span> <span class="nn">traceback</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
             <span class="n">traceback</span><span class="o">.</span><span class="n">print_exc</span><span class="p">()</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Failed to send the public key&quot;</span><span class="p">)</span>
             <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -707,10 +707,10 @@
 
 <div class="viewcode-block" id="SendDexFile">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.SendDexFile">[docs]</a>
-<span class="k">class</span> <span class="nc">SendDexFile</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SendDexFile</span><span class="p">(</span><span class="n">Command</span><span class="p">):</span>
 <div class="viewcode-block" id="SendDexFile.update_optionparser">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.SendDexFile.update_optionparser">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_optionparser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
         <span class="n">usg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_usage</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
 
@@ -744,7 +744,7 @@
 
 <div class="viewcode-block" id="SendDexFile.execute">
 <a class="viewcode-back" href="../../../api/bexchange.client.html#bexchange.client.cfgcmd.SendDexFile.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">privkey</span><span class="p">):</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Must provide a valid dex private key&quot;</span><span class="p">);</span>
             <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -755,7 +755,7 @@
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;You need to provide the private key&quot;</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;You need to provide the private key&quot;</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="kn">import</span> <span class="nn">traceback</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
             <span class="n">traceback</span><span class="o">.</span><span class="n">print_exc</span><span class="p">()</span>
             <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
@@ -789,9 +789,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -799,13 +799,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -821,7 +821,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.auth.coreauth &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -60,19 +60,19 @@
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2022-05-02</span>
 
-<span class="kn">import</span> <span class="nn">abc</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-<span class="kn">from</span> <span class="nn">bexchange</span> <span class="kn">import</span> <span class="n">util</span>
-<span class="kn">from</span> <span class="nn">bexchange</span> <span class="kn">import</span> <span class="n">config</span>
-<span class="kn">from</span> <span class="nn">baltradcrypto</span> <span class="kn">import</span> <span class="n">crypto</span>
-<span class="kn">from</span> <span class="nn">baltradutils</span> <span class="kn">import</span> <span class="n">resources</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltradcrypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">crypto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltradutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.auth&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="AuthError">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.AuthError">[docs]</a>
-<span class="k">class</span> <span class="nc">AuthError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AuthError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;expected authentication errors</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">pass</span></div>
@@ -80,15 +80,15 @@
 
 <div class="viewcode-block" id="auth_manager">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">auth_manager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">auth_manager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_providers</span> <span class="o">=</span> <span class="p">{}</span>
 
 <div class="viewcode-block" id="auth_manager.authenticate">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.authenticate">[docs]</a>
-    <span class="k">def</span> <span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;authenticate a :class:`~.util.Request`</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
@@ -116,7 +116,7 @@
     
 <div class="viewcode-block" id="auth_manager.get_credentials">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.get_credentials">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get authorization credentials from a :class:`~.util.Request`</span>
 
 <span class="sd">        :raise: :class:`~.AuthError` if the authorization header is illegally</span>
@@ -154,7 +154,7 @@
     
 <div class="viewcode-block" id="auth_manager.get_nodename">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.get_nodename">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_nodename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_nodename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the node name from the credentials / request</span>
 <span class="sd">        :param req: The request</span>
 <span class="sd">        :return the nodename if found, otherwise None</span>
@@ -169,7 +169,7 @@
 <div class="viewcode-block" id="auth_manager.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param app: the WSGI application receiving the request if</span>
 <span class="sd">                    authenication is successful.</span>
@@ -195,7 +195,7 @@
 
 <div class="viewcode-block" id="auth_manager.add_provider_from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.add_provider_from_conf">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_provider_from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_provider_from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;load an :class:`Auth` implementation and add it as a provider</span>
 
 <span class="sd">        :param name: the name of the :class:`Auth` implementation to load</span>
@@ -212,7 +212,7 @@
 
 <div class="viewcode-block" id="auth_manager.add_key_config">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.add_key_config">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_key_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_key_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds a key from key config</span>
 
 <span class="sd">        :param conf: The key config</span>
@@ -225,7 +225,7 @@
 
 <div class="viewcode-block" id="auth_manager.get_provider">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.get_provider">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_provider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_provider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the specified provider</span>
 
 <span class="sd">        :param name: The name of the provider</span>
@@ -236,7 +236,7 @@
 
 <div class="viewcode-block" id="auth_manager.get_private_key">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.get_private_key">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_private_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_type</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_private_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_type</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the private key for the provided type</span>
 
 <span class="sd">        :param _type: The encryption type</span>
@@ -247,7 +247,7 @@
 
 <div class="viewcode-block" id="auth_manager.get_providers">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.auth_manager.get_providers">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_providers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_providers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return: all providers</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -257,7 +257,7 @@
 
 <div class="viewcode-block" id="Auth">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.Auth">[docs]</a>
-<span class="k">class</span> <span class="nc">Auth</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Auth</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;interface for authentication providers</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">__metaclass__</span> <span class="o">=</span> <span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span>
@@ -265,7 +265,7 @@
 <div class="viewcode-block" id="Auth.authenticate">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.Auth.authenticate">[docs]</a>
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
-    <span class="k">def</span> <span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">credentials</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">credentials</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;authenticate the request with provided crendentials</span>
 
 <span class="sd">        :param req: the request to authenticate</span>
@@ -279,7 +279,7 @@
 <div class="viewcode-block" id="Auth.add_key_config">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.Auth.add_key_config">[docs]</a>
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
-    <span class="k">def</span> <span class="nf">add_key_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jsonstr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_key_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jsonstr</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds a key config to this provider</span>
 <span class="sd">        :param jsonstr: THe key config</span>
 <span class="sd">        :return the nodename this key should be associated with</span>
@@ -290,7 +290,7 @@
 <div class="viewcode-block" id="Auth.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.Auth.from_conf">[docs]</a>
     <span class="nd">@util</span><span class="o">.</span><span class="n">abstractclassmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;construct an instance from configuration</span>
 
 <span class="sd">        :param conf: a :class:`~.config.Properties` instance</span>
@@ -301,7 +301,7 @@
 <div class="viewcode-block" id="Auth.get_impl">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.Auth.get_impl">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_impl</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_impl</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: The name of the entrypoint as defined in setup.py, e.g. crypto, keyczar...</span>
 <span class="sd">        :return: the class represented by name. Used to create an instance of correct type </span>
@@ -316,13 +316,13 @@
     
 <div class="viewcode-block" id="NoAuth">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.NoAuth">[docs]</a>
-<span class="k">class</span> <span class="nc">NoAuth</span><span class="p">(</span><span class="n">Auth</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NoAuth</span><span class="p">(</span><span class="n">Auth</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;No authentication, allow everyone</span>
 <span class="sd">    registered as *noauth* in *baltrad.bdbserver.web.auth* entry-point</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 <div class="viewcode-block" id="NoAuth.authenticate">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.NoAuth.authenticate">[docs]</a>
-    <span class="k">def</span> <span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">credentials</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">credentials</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Validates the content in the request against the credentials.</span>
 
 <span class="sd">        :param req: the request to authenticate</span>
@@ -336,7 +336,7 @@
 <div class="viewcode-block" id="NoAuth.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.NoAuth.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a NoAuth instance from configuration.</span>
 
 <span class="sd">        :param conf: the configuration entry</span>
@@ -348,11 +348,11 @@
 
 <div class="viewcode-block" id="CryptoAuth">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth">[docs]</a>
-<span class="k">class</span> <span class="nc">CryptoAuth</span><span class="p">(</span><span class="n">Auth</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CryptoAuth</span><span class="p">(</span><span class="n">Auth</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Provide authentication through the internal crypto</span>
 <span class="sd">        registered as *exchange-crypto* in *baltrad.bdbserver.web.auth* entry-point</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key_root</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key_root</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param key_root: default path to search keys from</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -364,7 +364,7 @@
     
 <div class="viewcode-block" id="CryptoAuth.setPrivateKey">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.setPrivateKey">[docs]</a>
-    <span class="k">def</span> <span class="nf">setPrivateKey</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">privkey</span><span class="p">,</span> <span class="n">nodename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setPrivateKey</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">privkey</span><span class="p">,</span> <span class="n">nodename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the private key (and associates it with a nodename) so that</span>
 <span class="sd">        it is possible to setup the private key from the properties-file.</span>
 
@@ -383,7 +383,7 @@
 
 <div class="viewcode-block" id="CryptoAuth.getPublicKey">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.getPublicKey">[docs]</a>
-    <span class="k">def</span> <span class="nf">getPublicKey</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodename</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getPublicKey</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodename</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the public key associated with the nodename</span>
 <span class="sd">        </span>
 <span class="sd">        :param nodename: Node name</span>
@@ -394,7 +394,7 @@
 
 <div class="viewcode-block" id="CryptoAuth.add_key_config">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.add_key_config">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_key_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_key_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Adding key from a json-conf. Will ensure that creator is baltradcrypto.crypto.</span>
 <span class="sd">        :param conf: The json configuration</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -421,7 +421,7 @@
     
 <div class="viewcode-block" id="CryptoAuth.add_key">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.add_key">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: the name to associate the key with for lookups</span>
 <span class="sd">        :param path: an absolute or relative path to the key.</span>
@@ -444,7 +444,7 @@
     
 <div class="viewcode-block" id="CryptoAuth.authenticate">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.authenticate">[docs]</a>
-    <span class="k">def</span> <span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">credentials</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">credentials</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Authenticates the request against the credentials.</span>
 <span class="sd">        :param req: The http request</span>
 <span class="sd">        :param credentials: The credentials that should be verified against</span>
@@ -472,7 +472,7 @@
 
 <div class="viewcode-block" id="CryptoAuth.create_signable_string">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.create_signable_string">[docs]</a>
-    <span class="k">def</span> <span class="nf">create_signable_string</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_signable_string</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;construct a signable string from a :class:`~.util.Request`</span>
 
 <span class="sd">        See :ref:`doc-rest-crypto-authentication` for details.</span>
@@ -489,7 +489,7 @@
 <div class="viewcode-block" id="CryptoAuth.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.auth.html#bexchange.auth.coreauth.CryptoAuth.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conf</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Create from configuration.</span>
 
 <span class="sd">        :param conf: a :class:`~.config.Properties` instance</span>
@@ -520,9 +520,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -530,13 +530,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -552,7 +552,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

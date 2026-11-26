@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.net.connections &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,25 +59,25 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-12-01</span>
-<span class="kn">from</span> <span class="nn">bexchange.net.senders</span> <span class="kn">import</span> <span class="n">sender_manager</span>
-<span class="kn">from</span> <span class="nn">bexchange</span> <span class="kn">import</span> <span class="n">util</span>
-<span class="kn">from</span> <span class="nn">queue</span> <span class="kn">import</span> <span class="n">Full</span><span class="p">,</span> <span class="n">Empty</span>
-<span class="kn">from</span> <span class="nn">threading</span> <span class="kn">import</span> <span class="n">Thread</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.net.senders</span><span class="w"> </span><span class="kn">import</span> <span class="n">sender_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">queue</span><span class="w"> </span><span class="kn">import</span> <span class="n">Full</span><span class="p">,</span> <span class="n">Empty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Thread</span>
 
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">importlib</span>
-<span class="kn">from</span> <span class="nn">tempfile</span> <span class="kn">import</span> <span class="n">NamedTemporaryFile</span>
-<span class="kn">import</span> <span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTemporaryFile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.net.connections&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="publisher_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.publisher_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">publisher_connection</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">publisher_connection</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;publisher connections are used for publishing files in various ways without taking the protocol / sender into account.</span>
 <span class="sd">    Each (or most) publisher_connection is associated with one or more senders.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param backend: The backend</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -85,7 +85,7 @@
     
 <div class="viewcode-block" id="publisher_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.publisher_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Publishes a file in some way using the underlying implementation</span>
 <span class="sd">        :param path: The path to the file</span>
 <span class="sd">        :param meta: The metadata of the file</span>
@@ -95,7 +95,7 @@
     
 <div class="viewcode-block" id="publisher_connection.backend">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.publisher_connection.backend">[docs]</a>
-    <span class="k">def</span> <span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the backend</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span></div>
@@ -103,7 +103,7 @@
 
 <div class="viewcode-block" id="publisher_connection.stop">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.publisher_connection.stop">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Stops the connection</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">pass</span></div>
@@ -112,10 +112,10 @@
 
 <div class="viewcode-block" id="simple_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.simple_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">simple_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">simple_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple connection, only parsing arguments according to. sender class + arguments. </span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param backend: The backend</span>
 <span class="sd">        :param arguments: A dictionary with relevant arguments. At least</span>
@@ -129,7 +129,7 @@
     
 <div class="viewcode-block" id="simple_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.simple_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Publishes the file using the sender</span>
 <span class="sd">        :param path: The path to the file</span>
 <span class="sd">        :param meta: The metadata of the file</span>
@@ -140,11 +140,11 @@
 
 <div class="viewcode-block" id="failover_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.failover_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">failover_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">failover_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Failover connection, expects a list of senders in arguments. Where they are tried in </span>
 <span class="sd">    order until one works. </span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param backend: The backend</span>
 <span class="sd">        :param arguments: A dictionary with relevant arguments. At least</span>
@@ -160,7 +160,7 @@
         
 <div class="viewcode-block" id="failover_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.failover_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Publishes the file using the senders. When first successful publishing has successfully</span>
 <span class="sd">        been transmitted, the method returns. If on the other hand no senders are successfully used</span>
 <span class="sd">        an exception will be thrown.</span>
@@ -183,10 +183,10 @@
 
 <div class="viewcode-block" id="backup_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.backup_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">backup_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">backup_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Backup connection, expects a list of senders in arguments. Where all senders are run. </span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">backup_connection</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_senders</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="s2">&quot;senders&quot;</span> <span class="ow">in</span> <span class="n">arguments</span><span class="p">:</span>
@@ -197,7 +197,7 @@
         
 <div class="viewcode-block" id="backup_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.backup_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">sender</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_senders</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">sender</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">)</span>
@@ -210,11 +210,11 @@
 
 <div class="viewcode-block" id="distributed_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.distributed_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">distributed_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">distributed_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Distributed connection, expects a list of senders in arguments. Where all senders are run. This is the same</span>
 <span class="sd">    behavior as the backup connection but it&#39;s here for readability.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">distributed_connection</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_senders</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="s2">&quot;senders&quot;</span> <span class="ow">in</span> <span class="n">arguments</span><span class="p">:</span>
@@ -225,7 +225,7 @@
         
 <div class="viewcode-block" id="distributed_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.distributed_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">sender</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_senders</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">sender</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">)</span>
@@ -238,10 +238,10 @@
 
 <div class="viewcode-block" id="parallel_connection_sender">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection_sender">[docs]</a>
-<span class="k">class</span> <span class="nc">parallel_connection_sender</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">parallel_connection_sender</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Wraps a sender into an object that is handled by the parallel connection</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">,</span> <span class="n">queue_size</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">,</span> <span class="n">queue_size</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Constructor</span>
 <span class="sd">        :param sender: the sender</span>
 <span class="sd">        :param queue_size: the queue size this instance should allow before throwing new items</span>
@@ -253,7 +253,7 @@
 
 <div class="viewcode-block" id="parallel_connection_sender.send">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection_sender.send">[docs]</a>
-    <span class="k">def</span> <span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Puts a message into the message queue</span>
 <span class="sd">        :param path: the path to the physical file</span>
 <span class="sd">        :param meta: the meta information</span>
@@ -275,7 +275,7 @@
 
 <div class="viewcode-block" id="parallel_connection_sender.consumer">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection_sender.consumer">[docs]</a>
-    <span class="k">def</span> <span class="nf">consumer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">consumer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; The consumer called by the thread. Will grab one entry from the queue and pass it on to the connections.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">tmpfile</span> <span class="o">=</span> <span class="kc">None</span>
@@ -309,7 +309,7 @@
 
 <div class="viewcode-block" id="parallel_connection_sender.start">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection_sender.start">[docs]</a>
-    <span class="k">def</span> <span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Starts all consumer threads as daemon threads</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_running</span> <span class="o">=</span> <span class="kc">True</span>        
@@ -320,7 +320,7 @@
 
 <div class="viewcode-block" id="parallel_connection_sender.stop">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection_sender.stop">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Joins the threads</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Stopping publisher&quot;</span><span class="p">)</span>
@@ -332,7 +332,7 @@
 
 <div class="viewcode-block" id="parallel_connection_sender.id">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection_sender.id">[docs]</a>
-    <span class="k">def</span> <span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the senders id</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sender</span><span class="o">.</span><span class="n">id</span><span class="p">()</span></div>
@@ -341,13 +341,13 @@
 
 <div class="viewcode-block" id="parallel_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">parallel_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">parallel_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; This is similar to the distributed connection but it will create a thread for each added sender so that</span>
 <span class="sd">    the messages are sent without affecting each other. If for example the first sender takes a long time to execute </span>
 <span class="sd">    it won&#39;t affect the other senders in this connection.</span>
 <span class="sd">    The queue size for each sender is default 100 and it can be configured by using &quot;queue_size&quot; in arguments.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Constructor</span>
 <span class="sd">        :param backend: the backend</span>
 <span class="sd">        :param arguments: two attributes are supported in the arguments</span>
@@ -371,7 +371,7 @@
         
 <div class="viewcode-block" id="parallel_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">sender</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_senders</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">sender</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">)</span>
@@ -382,7 +382,7 @@
 
 <div class="viewcode-block" id="parallel_connection.stop">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.parallel_connection.stop">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">sender</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_senders</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">sender</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
@@ -393,12 +393,12 @@
 
 <div class="viewcode-block" id="combined_connection">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.combined_connection">[docs]</a>
-<span class="k">class</span> <span class="nc">combined_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">combined_connection</span><span class="p">(</span><span class="n">publisher_connection</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Combined connection is a way to combine different connection types into one so that you for example can</span>
 <span class="sd">    have different connections in one. For example, assume that you always wants a file to be sent to a specific</span>
 <span class="sd">    target and then that you want a sequence of fail over connections after that.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">combined_connection</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_connections</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="s2">&quot;connections&quot;</span> <span class="ow">in</span> <span class="n">arguments</span><span class="p">:</span>
@@ -413,7 +413,7 @@
         
 <div class="viewcode-block" id="combined_connection.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.combined_connection.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Publishes the file to all connections for this connection</span>
 <span class="sd">        :param path: the file path</span>
 <span class="sd">        :param meta: the metadata </span>
@@ -429,10 +429,10 @@
 
 <div class="viewcode-block" id="connection_manager">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.connection_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">connection_manager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">connection_manager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The connection manager is used for creating connection instances from the provided configuration</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">pass</span>
@@ -440,7 +440,7 @@
 <div class="viewcode-block" id="connection_manager.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.connections.connection_manager.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an instance of clz with specified arguments</span>
 <span class="sd">        :param clz: class name specified as &lt;module&gt;.&lt;classname&gt;</span>
 <span class="sd">        :param arguments: a list of arguments that should be used to initialize the class       </span>
@@ -461,9 +461,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -471,13 +471,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -493,7 +493,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>bexchange.web package &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="prev" title="bexchange.storage package" href="bexchange.storage.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -46,53 +46,14 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
 </section>
-<section id="module-bexchange.web.app">
-<span id="bexchange-web-app-module"></span><h2>bexchange.web.app module<a class="headerlink" href="#module-bexchange.web.app" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="bexchange.web.app.Application">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.app.</span></span><span class="sig-name descname"><span class="pre">Application</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backend</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/app.html#Application"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.app.Application" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.app.Application.dispatch_request">
-<span class="sig-name descname"><span class="pre">dispatch_request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/app.html#Application.dispatch_request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.app.Application.dispatch_request" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.app.Application.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/app.html#Application.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.app.Application.from_conf" title="Link to this definition">¶</a></dt>
-<dd><p>create instance from configuration.
-:param conf: a <a class="reference internal" href="bexchange.html#bexchange.config.Properties" title="bexchange.config.Properties"><code class="xref py py-class docutils literal notranslate"><span class="pre">Properties</span></code></a> instance to configure</p>
-<blockquote>
-<div><p>from</p>
-</div></blockquote>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.app.Application.get_backend">
-<span class="sig-name descname"><span class="pre">get_backend</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/app.html#Application.get_backend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.app.Application.get_backend" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="bexchange.web.app.from_conf">
-<span class="sig-prename descclassname"><span class="pre">bexchange.web.app.</span></span><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/app.html#from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.app.from_conf" title="Link to this definition">¶</a></dt>
-<dd><p>create the entire WSGI application from conf
-this will wrap the application with necessary middleware</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="bexchange.web.app.serve">
-<span class="sig-prename descclassname"><span class="pre">bexchange.web.app.</span></span><span class="sig-name descname"><span class="pre">serve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/app.html#serve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.app.serve" title="Link to this definition">¶</a></dt>
-<dd><p>serve the application using werkzeug</p>
-</dd></dl>
-
+<section id="bexchange-web-app-module">
+<h2>bexchange.web.app module<a class="headerlink" href="#bexchange-web-app-module" title="Link to this heading">¶</a></h2>
 </section>
 <section id="module-bexchange.web.auth">
 <span id="bexchange-web-auth-module"></span><h2>bexchange.web.auth module<a class="headerlink" href="#module-bexchange.web.auth" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.auth.AuthMiddleware">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.auth.</span></span><span class="sig-name descname"><span class="pre">AuthMiddleware</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authmgr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/auth.html#AuthMiddleware"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.auth.AuthMiddleware" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.auth.</span></span><span class="sig-name descname"><span class="pre">AuthMiddleware</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authmgr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/auth.html#AuthMiddleware"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.auth.AuthMiddleware" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>WSGI middleware providing authentication. Actual authentication is
 delegated to an <a class="reference internal" href="bexchange.auth.html#bexchange.auth.coreauth.Auth" title="bexchange.auth.coreauth.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a> implementation registered as a <em>provider</em>
@@ -242,51 +203,14 @@ stored</p>
 </dd></dl>
 
 </section>
-<section id="module-bexchange.web.routing">
-<span id="bexchange-web-routing-module"></span><h2>bexchange.web.routing module<a class="headerlink" href="#module-bexchange.web.routing" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="bexchange.web.routing.DatetimeConverter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.routing.</span></span><span class="sig-name descname"><span class="pre">DatetimeConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#DatetimeConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.DatetimeConverter" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseConverter</span></code></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.routing.DatetimeConverter.from_python">
-<span class="sig-name descname"><span class="pre">from_python</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#DatetimeConverter.from_python"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.DatetimeConverter.from_python" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.routing.DatetimeConverter.to_python">
-<span class="sig-name descname"><span class="pre">to_python</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#DatetimeConverter.to_python"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.DatetimeConverter.to_python" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="bexchange.web.routing.UuidConverter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.routing.</span></span><span class="sig-name descname"><span class="pre">UuidConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#UuidConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.UuidConverter" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseConverter</span></code></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.routing.UuidConverter.from_python">
-<span class="sig-name descname"><span class="pre">from_python</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#UuidConverter.from_python"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.UuidConverter.from_python" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="bexchange.web.routing.UuidConverter.to_python">
-<span class="sig-name descname"><span class="pre">to_python</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#UuidConverter.to_python"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.UuidConverter.to_python" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="bexchange.web.routing.get_handler">
-<span class="sig-prename descclassname"><span class="pre">bexchange.web.routing.</span></span><span class="sig-name descname"><span class="pre">get_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handler_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/routing.html#get_handler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.routing.get_handler" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
+<section id="bexchange-web-routing-module">
+<h2>bexchange.web.routing module<a class="headerlink" href="#bexchange-web-routing-module" title="Link to this heading">¶</a></h2>
 </section>
 <section id="module-bexchange.web.util">
 <span id="bexchange-web-util-module"></span><h2>bexchange.web.util module<a class="headerlink" href="#module-bexchange.web.util" title="Link to this heading">¶</a></h2>
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpBadRequest">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpBadRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpBadRequest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpBadRequest" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpBadRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpBadRequest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpBadRequest" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpBadRequest.code">
@@ -297,7 +221,7 @@ stored</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpConflict">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpConflict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpConflict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpConflict" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpConflict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpConflict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpConflict" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpConflict.code">
@@ -308,7 +232,7 @@ stored</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpForbidden">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpForbidden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpForbidden"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpForbidden" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpForbidden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpForbidden"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpForbidden" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpForbidden.code">
@@ -319,7 +243,7 @@ stored</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpNotAcceptable">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpNotAcceptable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpNotAcceptable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpNotAcceptable" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpNotAcceptable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpNotAcceptable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpNotAcceptable" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpNotAcceptable.code">
@@ -330,7 +254,7 @@ stored</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpNotFound">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpNotFound</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpNotFound"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpNotFound" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpNotFound</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpNotFound"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpNotFound" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpNotFound.code">
@@ -341,7 +265,7 @@ stored</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.web.util.HttpUnauthorized">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpUnauthorized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">challenge</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpUnauthorized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpUnauthorized" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">HttpUnauthorized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">challenge</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#HttpUnauthorized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.HttpUnauthorized" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
 <p>401 Unauthorized</p>
 <dl class="field-list simple">
@@ -366,7 +290,7 @@ headers will be set in the response.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.JsonRequestMixin">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">JsonRequestMixin</span></span><a class="reference internal" href="../_modules/bexchange/web/util.html#JsonRequestMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.JsonRequestMixin" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">JsonRequestMixin</span></span><a class="reference internal" href="../_modules/bexchange/web/util.html#JsonRequestMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.JsonRequestMixin" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Request mixin providing JSON-decoding of request body</p>
 <dl class="py method">
@@ -387,31 +311,31 @@ headers will be set in the response.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.JsonResponse">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">JsonResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">HTTPStatus.OK</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#JsonResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.JsonResponse" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">JsonResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">HTTPStatus.OK</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#JsonResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.JsonResponse" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.NoContentResponse">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">NoContentResponse</span></span><a class="reference internal" href="../_modules/bexchange/web/util.html#NoContentResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.NoContentResponse" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">NoContentResponse</span></span><a class="reference internal" href="../_modules/bexchange/web/util.html#NoContentResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.NoContentResponse" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.PermanentRedirectResponse">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">PermanentRedirectResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newlocation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#PermanentRedirectResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.PermanentRedirectResponse" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">PermanentRedirectResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newlocation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#PermanentRedirectResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.PermanentRedirectResponse" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.Request">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">Request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">environ</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_content_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_form_memory_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#Request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.Request" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">Request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">environ</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_content_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_form_memory_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#Request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.Request" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code>, <a class="reference internal" href="#bexchange.web.util.JsonRequestMixin" title="bexchange.web.util.JsonRequestMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRequestMixin</span></code></a></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.RequestContext">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">RequestContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#RequestContext"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.RequestContext" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">RequestContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#RequestContext"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.RequestContext" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.web.util.RequestContext.is_anonymous">
@@ -427,13 +351,13 @@ headers will be set in the response.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.Response">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">Response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">content_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'text/plain'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">HTTPStatus.OK</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#Response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.Response" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">Response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">content_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'text/plain'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">HTTPStatus.OK</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#Response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.Response" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.web.util.TemporaryRedirectResponse">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">TemporaryRedirectResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newlocation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#TemporaryRedirectResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.TemporaryRedirectResponse" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.web.util.</span></span><span class="sig-name descname"><span class="pre">TemporaryRedirectResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newlocation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/web/util.html#TemporaryRedirectResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.web.util.TemporaryRedirectResponse" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></p>
 </dd></dl>
 
@@ -448,24 +372,14 @@ headers will be set in the response.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">bexchange.web package</a><ul>
 <li><a class="reference internal" href="#submodules">Submodules</a></li>
-<li><a class="reference internal" href="#module-bexchange.web.app">bexchange.web.app module</a><ul>
-<li><a class="reference internal" href="#bexchange.web.app.Application"><code class="docutils literal notranslate"><span class="pre">Application</span></code></a><ul>
-<li><a class="reference internal" href="#bexchange.web.app.Application.dispatch_request"><code class="docutils literal notranslate"><span class="pre">Application.dispatch_request()</span></code></a></li>
-<li><a class="reference internal" href="#bexchange.web.app.Application.from_conf"><code class="docutils literal notranslate"><span class="pre">Application.from_conf()</span></code></a></li>
-<li><a class="reference internal" href="#bexchange.web.app.Application.get_backend"><code class="docutils literal notranslate"><span class="pre">Application.get_backend()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#bexchange.web.app.from_conf"><code class="docutils literal notranslate"><span class="pre">from_conf()</span></code></a></li>
-<li><a class="reference internal" href="#bexchange.web.app.serve"><code class="docutils literal notranslate"><span class="pre">serve()</span></code></a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#bexchange-web-app-module">bexchange.web.app module</a></li>
 <li><a class="reference internal" href="#module-bexchange.web.auth">bexchange.web.auth module</a><ul>
 <li><a class="reference internal" href="#bexchange.web.auth.AuthMiddleware"><code class="docutils literal notranslate"><span class="pre">AuthMiddleware</span></code></a><ul>
 <li><a class="reference internal" href="#bexchange.web.auth.AuthMiddleware.authenticate"><code class="docutils literal notranslate"><span class="pre">AuthMiddleware.authenticate()</span></code></a></li>
@@ -486,20 +400,7 @@ headers will be set in the response.</p>
 <li><a class="reference internal" href="#bexchange.web.handler.supervise"><code class="docutils literal notranslate"><span class="pre">supervise()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#module-bexchange.web.routing">bexchange.web.routing module</a><ul>
-<li><a class="reference internal" href="#bexchange.web.routing.DatetimeConverter"><code class="docutils literal notranslate"><span class="pre">DatetimeConverter</span></code></a><ul>
-<li><a class="reference internal" href="#bexchange.web.routing.DatetimeConverter.from_python"><code class="docutils literal notranslate"><span class="pre">DatetimeConverter.from_python()</span></code></a></li>
-<li><a class="reference internal" href="#bexchange.web.routing.DatetimeConverter.to_python"><code class="docutils literal notranslate"><span class="pre">DatetimeConverter.to_python()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#bexchange.web.routing.UuidConverter"><code class="docutils literal notranslate"><span class="pre">UuidConverter</span></code></a><ul>
-<li><a class="reference internal" href="#bexchange.web.routing.UuidConverter.from_python"><code class="docutils literal notranslate"><span class="pre">UuidConverter.from_python()</span></code></a></li>
-<li><a class="reference internal" href="#bexchange.web.routing.UuidConverter.to_python"><code class="docutils literal notranslate"><span class="pre">UuidConverter.to_python()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#bexchange.web.routing.get_handler"><code class="docutils literal notranslate"><span class="pre">get_handler()</span></code></a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#bexchange-web-routing-module">bexchange.web.routing module</a></li>
 <li><a class="reference internal" href="#module-bexchange.web.util">bexchange.web.util module</a><ul>
 <li><a class="reference internal" href="#bexchange.web.util.HttpBadRequest"><code class="docutils literal notranslate"><span class="pre">HttpBadRequest</span></code></a><ul>
 <li><a class="reference internal" href="#bexchange.web.util.HttpBadRequest.code"><code class="docutils literal notranslate"><span class="pre">HttpBadRequest.code</span></code></a></li>
@@ -561,7 +462,7 @@ headers will be set in the response.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -569,13 +470,13 @@ headers will be set in the response.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -595,7 +496,7 @@ headers will be set in the response.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

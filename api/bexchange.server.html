@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>bexchange.server package &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../genindex.html" />
@@ -18,7 +18,7 @@
     <link rel="next" title="bexchange.statistics package" href="bexchange.statistics.html" />
     <link rel="prev" title="bexchange.runner package" href="bexchange.runner.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -54,7 +54,7 @@
 <span id="bexchange-server-backend-module"></span><h2>bexchange.server.backend module<a class="headerlink" href="#module-bexchange.server.backend" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.backend.HandledFiles">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">HandledFiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#HandledFiles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.HandledFiles" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">HandledFiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#HandledFiles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.HandledFiles" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Keeps track of recently handled files. Probably should be either a sqlite db or
 a dictionary variant with an aged limit.</p>
@@ -74,7 +74,7 @@ False.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.backend.SimpleBackend">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">SimpleBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confdirs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authmgr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_db_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odim_source_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpfolder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#SimpleBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.SimpleBackend" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">SimpleBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confdirs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authmgr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_db_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odim_source_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpfolder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#SimpleBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.SimpleBackend" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="bexchange.html#bexchange.backend.Backend" title="bexchange.backend.Backend"><code class="xref py py-class docutils literal notranslate"><span class="pre">Backend</span></code></a></p>
 <p>A backend taking care of the exchange</p>
 <dl class="field-list simple">
@@ -115,7 +115,7 @@ False.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.server.backend.SimpleBackend.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#SimpleBackend.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.SimpleBackend.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#SimpleBackend.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.SimpleBackend.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>create an instance from configuration
 parameters are looked up under <em>‘baltrad.exchange.server’</em>.</p>
 </dd></dl>
@@ -333,7 +333,7 @@ if the files can be used for configuration or not.
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.backend.config_handler">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">config_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">removed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modified</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">o</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#config_handler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.config_handler" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">config_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">removed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modified</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">o</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#config_handler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.config_handler" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Helper class that is registered for all configuration files so that it is possible
 to handle runtime changes.</p>
@@ -351,7 +351,7 @@ to handle runtime changes.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.backend.monitor_conf_dir_file_watcher">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">monitor_conf_dir_file_watcher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folders</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn_file_written</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn_file_removed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#monitor_conf_dir_file_watcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.monitor_conf_dir_file_watcher" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.backend.</span></span><span class="sig-name descname"><span class="pre">monitor_conf_dir_file_watcher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folders</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn_file_written</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn_file_removed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/backend.html#monitor_conf_dir_file_watcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.backend.monitor_conf_dir_file_watcher" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">FileWatcherEventHandler</span></code></p>
 <p>Helper class to monitor a list of folders containing configuration files. Only will process
 files ending with .json. Both added and removed events will be forwarded.</p>
@@ -401,7 +401,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 <span id="bexchange-server-sqlbackend-module"></span><h2>bexchange.server.sqlbackend module<a class="headerlink" href="#module-bexchange.server.sqlbackend" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.sqlbackend.SqlAlchemySourceManager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.sqlbackend.</span></span><span class="sig-name descname"><span class="pre">SqlAlchemySourceManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sqlite:///tmp/baltrad-exchange-source.db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poolsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/sqlbackend.html#SqlAlchemySourceManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.sqlbackend.SqlAlchemySourceManager" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.sqlbackend.</span></span><span class="sig-name descname"><span class="pre">SqlAlchemySourceManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sqlite:///tmp/baltrad-exchange-source.db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poolsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/sqlbackend.html#SqlAlchemySourceManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.sqlbackend.SqlAlchemySourceManager" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>The DB manager providing source handling
 :param uri: The uri to database where sources are stored
@@ -415,7 +415,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="bexchange.server.sqlbackend.SqlAlchemySourceManager.driver">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">driver</span></span><a class="headerlink" href="#bexchange.server.sqlbackend.SqlAlchemySourceManager.driver" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">driver</span></span><a class="headerlink" href="#bexchange.server.sqlbackend.SqlAlchemySourceManager.driver" title="Link to this definition">¶</a></dt>
 <dd><p>database driver name</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -501,7 +501,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 <span id="bexchange-server-subscription-module"></span><h2>bexchange.server.subscription module<a class="headerlink" href="#module-bexchange.server.subscription" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.subscription.source_barrier">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.subscription.</span></span><span class="sig-name descname"><span class="pre">source_barrier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">operation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#source_barrier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.source_barrier" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.subscription.</span></span><span class="sig-name descname"><span class="pre">source_barrier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">operation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#source_barrier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.source_barrier" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.server.subscription.source_barrier.exists">
@@ -513,7 +513,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.server.subscription.source_barrier.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#source_barrier.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.source_barrier.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#source_barrier.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.source_barrier.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>Creates a source barrier from the configuration
 {“operation”:”block”,</p>
 <blockquote>
@@ -535,7 +535,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.subscription.subscription">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.subscription.</span></span><span class="sig-name descname"><span class="pre">subscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subscription_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_barrier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ifilter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_duplicates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.subscription.</span></span><span class="sig-name descname"><span class="pre">subscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subscription_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_barrier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ifilter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_duplicates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.server.subscription.subscription.allow_duplicates">
@@ -609,11 +609,11 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.server.subscription.subscription_manager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.subscription.</span></span><span class="sig-name descname"><span class="pre">subscription_manager</span></span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription_manager" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.server.subscription.</span></span><span class="sig-name descname"><span class="pre">subscription_manager</span></span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription_manager" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.server.subscription.subscription_manager.create_subscription">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">create_subscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subscription_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_barrier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ifilter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_duplicates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_ids</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription_manager.create_subscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription_manager.create_subscription" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">create_subscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subscription_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_barrier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ifilter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_duplicates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_ids</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription_manager.create_subscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription_manager.create_subscription" title="Link to this definition">¶</a></dt>
 <dd><p>Creates a subscription instance
 :param storages: List of storage names
 :param subscription_id: Subscription id
@@ -626,7 +626,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.server.subscription.subscription_manager.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription_manager.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription_manager.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/server/subscription.html#subscription_manager.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.server.subscription.subscription_manager.from_conf" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -642,7 +642,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -774,7 +774,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -782,13 +782,13 @@ files ending with .json. Both added and removed events will be forwarded.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -811,7 +811,7 @@ files ending with .json. Both added and removed events will be forwarded.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

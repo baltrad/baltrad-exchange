@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.server.sqlbackend &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -60,23 +60,23 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">absolute_import</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute_import</span>
 
-<span class="kn">import</span> <span class="nn">contextlib</span>
-<span class="kn">import</span> <span class="nn">datetime</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">from</span> <span class="nn">bexchange.db</span> <span class="kn">import</span> <span class="n">util</span> <span class="k">as</span> <span class="n">dbutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span> <span class="k">as</span> <span class="n">dbutil</span>
 
-<span class="kn">from</span> <span class="nn">baltrad.bdbcommon</span> <span class="kn">import</span> <span class="n">oh5</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon</span><span class="w"> </span><span class="kn">import</span> <span class="n">oh5</span>
 
-<span class="kn">from</span> <span class="nn">sqlalchemy</span> <span class="kn">import</span> <span class="n">engine</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">exc</span> <span class="k">as</span> <span class="n">sqlexc</span><span class="p">,</span> <span class="n">sql</span><span class="p">,</span> <span class="n">literal</span><span class="p">,</span> <span class="n">or_</span><span class="p">,</span> <span class="n">and_</span><span class="p">,</span> <span class="n">insert</span><span class="p">,</span> <span class="n">update</span><span class="p">,</span> <span class="n">select</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">engine</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">exc</span> <span class="k">as</span> <span class="n">sqlexc</span><span class="p">,</span> <span class="n">sql</span><span class="p">,</span> <span class="n">literal</span><span class="p">,</span> <span class="n">or_</span><span class="p">,</span> <span class="n">and_</span><span class="p">,</span> <span class="n">insert</span><span class="p">,</span> <span class="n">update</span><span class="p">,</span> <span class="n">select</span>
 
-<span class="kn">from</span> <span class="nn">sqlalchemy.types</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Integer</span><span class="p">,</span>
     <span class="n">Text</span>
 <span class="p">)</span>
 
-<span class="kn">from</span> <span class="nn">sqlalchemy</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Column</span><span class="p">,</span>
     <span class="n">ForeignKey</span><span class="p">,</span>
     <span class="n">MetaData</span><span class="p">,</span>
@@ -109,9 +109,9 @@
 
 <div class="viewcode-block" id="force_sqlite_foreign_keys">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.force_sqlite_foreign_keys">[docs]</a>
-<span class="k">def</span> <span class="nf">force_sqlite_foreign_keys</span><span class="p">(</span><span class="n">dbapi_con</span><span class="p">,</span> <span class="n">con_record</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">force_sqlite_foreign_keys</span><span class="p">(</span><span class="n">dbapi_con</span><span class="p">,</span> <span class="n">con_record</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="kn">import</span> <span class="nn">sqlite3</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
     <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
         <span class="c1"># built without sqlite support</span>
         <span class="k">return</span>
@@ -121,19 +121,19 @@
 
 <div class="viewcode-block" id="SqlAlchemySourceManager">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager">[docs]</a>
-<span class="k">class</span> <span class="nc">SqlAlchemySourceManager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SqlAlchemySourceManager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The DB manager providing source handling</span>
 <span class="sd">    :param uri: The uri to database where sources are stored</span>
 <span class="sd">    :param poolsize: the size of the db connection pool. In the case of sqlite, this will not be used</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="o">=</span><span class="s2">&quot;sqlite:///tmp/baltrad-exchange-source.db&quot;</span><span class="p">,</span> <span class="n">poolsize</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="o">=</span><span class="s2">&quot;sqlite:///tmp/baltrad-exchange-source.db&quot;</span><span class="p">,</span> <span class="n">poolsize</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span> <span class="o">=</span> <span class="n">dbutil</span><span class="o">.</span><span class="n">create_engine_from_url</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">poolsize</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="o">.</span><span class="n">driver</span> <span class="o">==</span> <span class="s2">&quot;pysqlite&quot;</span><span class="p">:</span>
             <span class="n">event</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="p">,</span> <span class="s2">&quot;connect&quot;</span><span class="p">,</span> <span class="n">force_sqlite_foreign_keys</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">init_tables</span><span class="p">()</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">driver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">driver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return: database driver name</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -141,7 +141,7 @@
     
 <div class="viewcode-block" id="SqlAlchemySourceManager.init_tables">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager.init_tables">[docs]</a>
-    <span class="k">def</span> <span class="nf">init_tables</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_tables</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the database tables</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">dbmeta</span><span class="o">.</span><span class="n">create_all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="p">)</span></div>
@@ -149,7 +149,7 @@
 
 <div class="viewcode-block" id="SqlAlchemySourceManager.add_sources">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager.add_sources">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_sources</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">srclist</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_sources</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">srclist</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds the sources to the source database</span>
 <span class="sd">        :param srclist: a list of bdbcommon.oh5.Sources</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -175,7 +175,7 @@
     
 <div class="viewcode-block" id="SqlAlchemySourceManager.get_source">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager.get_source">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">add_parent_object</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">add_parent_object</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param meta: The metadata containing source</span>
 <span class="sd">        :param add_parent_object: This is adding a parent to the source. This will modify the bdb Source object by adding the member parent_object.</span>
@@ -209,7 +209,7 @@
     
 <div class="viewcode-block" id="SqlAlchemySourceManager.get_parent_source">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager.get_parent_source">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_parent_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_parent_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param parent: The id of the parent.</span>
 <span class="sd">        :return: The parent source matching the string in parent.</span>
@@ -223,7 +223,7 @@
     <span class="c1">#</span>
 <div class="viewcode-block" id="SqlAlchemySourceManager.insert_source_values">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager.insert_source_values">[docs]</a>
-    <span class="k">def</span> <span class="nf">insert_source_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">insert_source_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Inserts kvs values</span>
 <span class="sd">        :param conn: connection</span>
 <span class="sd">        :param source_id: the unique source id</span>
@@ -245,7 +245,7 @@
     
 <div class="viewcode-block" id="SqlAlchemySourceManager.get_connection">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.SqlAlchemySourceManager.get_connection">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_connection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_connection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get a context managed connection to the database</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">contextlib</span><span class="o">.</span><span class="n">closing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="o">.</span><span class="n">connect</span><span class="p">())</span></div>
@@ -257,7 +257,7 @@
 <span class="c1"># Copy-pasted from baltrad-db server functionality</span>
 <div class="viewcode-block" id="get_source_id">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.get_source_id">[docs]</a>
-<span class="k">def</span> <span class="nf">get_source_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_source_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
     <span class="n">keys</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
     <span class="n">ignoreORG</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="s2">&quot;ORG&quot;</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
@@ -325,7 +325,7 @@
 
 <div class="viewcode-block" id="get_source_by_id">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.get_source_by_id">[docs]</a>
-<span class="k">def</span> <span class="nf">get_source_by_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">source_id</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_source_by_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">source_id</span><span class="p">):</span>
     <span class="n">name_qry</span> <span class="o">=</span> <span class="n">select</span><span class="p">(</span><span class="n">sources</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">sources</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">sources</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">source_id</span><span class="p">)</span>
     <span class="n">kv_qry</span> <span class="o">=</span> <span class="n">select</span><span class="p">(</span><span class="n">source_kvs</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">source_kvs</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">source_id</span> <span class="o">==</span> <span class="n">source_id</span><span class="p">)</span>
     
@@ -345,7 +345,7 @@
 
 <div class="viewcode-block" id="get_parent_source_id">
 <a class="viewcode-back" href="../../../api/bexchange.server.html#bexchange.server.sqlbackend.get_parent_source_id">[docs]</a>
-<span class="k">def</span> <span class="nf">get_parent_source_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_parent_source_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
     <span class="c1"># Parents should always have their parent = None otherwise we probably are trying to identify a standard source and not a parent</span>
     <span class="n">source_id_qry</span> <span class="o">=</span> <span class="n">sql</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">sources</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">sources</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">parent</span><span class="o">==</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">sources</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="o">==</span><span class="n">parent</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">source_id_qry</span><span class="p">)</span><span class="o">.</span><span class="n">scalar</span><span class="p">()</span>
@@ -359,9 +359,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -369,13 +369,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -391,7 +391,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

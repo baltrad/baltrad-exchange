@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>bexchange.auth package &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../genindex.html" />
@@ -18,7 +18,7 @@
     <link rel="next" title="bexchange.client package" href="bexchange.client.html" />
     <link rel="prev" title="bexchange package" href="bexchange.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -54,12 +54,12 @@
 <span id="bexchange-auth-coreauth-module"></span><h2>bexchange.auth.coreauth module<a class="headerlink" href="#module-bexchange.auth.coreauth" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.Auth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">Auth</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">Auth</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>interface for authentication providers</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.Auth.add_key_config">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">add_key_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonstr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.add_key_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.add_key_config" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">add_key_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonstr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.add_key_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.add_key_config" title="Link to this definition">¶</a></dt>
 <dd><p>Adds a key config to this provider
 :param jsonstr: THe key config
 :return the nodename this key should be associated with</p>
@@ -67,7 +67,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.Auth.authenticate">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">authenticate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">req</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">credentials</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.authenticate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.authenticate" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">authenticate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">req</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">credentials</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.authenticate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.authenticate" title="Link to this definition">¶</a></dt>
 <dd><p>authenticate the request with provided crendentials</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -84,7 +84,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.Auth.from_conf">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>construct an instance from configuration</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -95,7 +95,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.Auth.get_impl">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.get_impl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.get_impl" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#Auth.get_impl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.Auth.get_impl" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>name</strong> – The name of the entrypoint as defined in setup.py, e.g. crypto, keyczar…</p>
@@ -110,14 +110,14 @@
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.AuthError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">AuthError</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#AuthError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.AuthError" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">AuthError</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#AuthError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.AuthError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 <p>expected authentication errors</p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.CryptoAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">CryptoAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#CryptoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.CryptoAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">CryptoAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#CryptoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.CryptoAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.auth.coreauth.Auth" title="bexchange.auth.coreauth.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>Provide authentication through the internal crypto
 registered as <em>exchange-crypto</em> in <em>baltrad.bdbserver.web.auth</em> entry-point</p>
@@ -164,7 +164,7 @@ registered as <em>exchange-crypto</em> in <em>baltrad.bdbserver.web.auth</em> en
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.CryptoAuth.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#CryptoAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.CryptoAuth.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#CryptoAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.CryptoAuth.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>Create from configuration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -215,7 +215,7 @@ it is possible to setup the private key from the properties-file.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.NoAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">NoAuth</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#NoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.NoAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">NoAuth</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#NoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.NoAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.auth.coreauth.Auth" title="bexchange.auth.coreauth.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>No authentication, allow everyone
 registered as <em>noauth</em> in <em>baltrad.bdbserver.web.auth</em> entry-point</p>
@@ -238,7 +238,7 @@ registered as <em>noauth</em> in <em>baltrad.bdbserver.web.auth</em> entry-point
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.NoAuth.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#NoAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.NoAuth.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#NoAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.NoAuth.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>Creates a NoAuth instance from configuration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -254,7 +254,7 @@ registered as <em>noauth</em> in <em>baltrad.bdbserver.web.auth</em> entry-point
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.auth_manager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">auth_manager</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#auth_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.auth_manager" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.coreauth.</span></span><span class="sig-name descname"><span class="pre">auth_manager</span></span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#auth_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.auth_manager" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.auth_manager.add_key_config">
@@ -297,7 +297,7 @@ exist</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.coreauth.auth_manager.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#auth_manager.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.auth_manager.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/coreauth.html#auth_manager.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.coreauth.auth_manager.from_conf" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -381,7 +381,7 @@ header</p>
 <span id="bexchange-auth-keyczarauth-module"></span><h2>bexchange.auth.keyczarauth module<a class="headerlink" href="#module-bexchange.auth.keyczarauth" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.auth.keyczarauth.KeyczarAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.keyczarauth.</span></span><span class="sig-name descname"><span class="pre">KeyczarAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keystore_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/keyczarauth.html#KeyczarAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.keyczarauth.KeyczarAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.keyczarauth.</span></span><span class="sig-name descname"><span class="pre">KeyczarAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keystore_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/keyczarauth.html#KeyczarAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.keyczarauth.KeyczarAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.auth.coreauth.Auth" title="bexchange.auth.coreauth.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>Provide authentication through Keyczar</p>
 <p>registered as <em>keyczar</em> in <em>baltrad.bdbserver.web.auth</em> entry-point</p>
@@ -435,7 +435,7 @@ header</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.keyczarauth.KeyczarAuth.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/keyczarauth.html#KeyczarAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.keyczarauth.KeyczarAuth.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/keyczarauth.html#KeyczarAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.keyczarauth.KeyczarAuth.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>Create from configuration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -460,7 +460,7 @@ lookup.</p>
 <span id="bexchange-auth-tinkauth-module"></span><h2>bexchange.auth.tinkauth module<a class="headerlink" href="#module-bexchange.auth.tinkauth" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.auth.tinkauth.TinkAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.tinkauth.</span></span><span class="sig-name descname"><span class="pre">TinkAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tink_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/tinkauth.html#TinkAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.tinkauth.TinkAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.auth.tinkauth.</span></span><span class="sig-name descname"><span class="pre">TinkAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tink_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/tinkauth.html#TinkAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.tinkauth.TinkAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.auth.coreauth.Auth" title="bexchange.auth.coreauth.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>Provide authentication through Tink</p>
 <p>registered as <em>tink</em> in <em>baltrad.bdbserver.web.auth</em> entry-point</p>
@@ -513,7 +513,7 @@ lookup.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.auth.tinkauth.TinkAuth.from_conf">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/tinkauth.html#TinkAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.tinkauth.TinkAuth.from_conf" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/auth/tinkauth.html#TinkAuth.from_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.auth.tinkauth.TinkAuth.from_conf" title="Link to this definition">¶</a></dt>
 <dd><p>Create from configuration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -544,7 +544,7 @@ lookup.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -634,7 +634,7 @@ lookup.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -642,13 +642,13 @@ lookup.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -671,7 +671,7 @@ lookup.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

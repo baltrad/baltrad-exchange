@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.web.handler &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,18 +59,18 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">import</span> <span class="nn">shutil</span>
-<span class="kn">from</span> <span class="nn">tempfile</span> <span class="kn">import</span> <span class="n">NamedTemporaryFile</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">from</span> <span class="nn">bexchange.web</span> <span class="kn">import</span> <span class="n">auth</span>
-<span class="kn">from</span> <span class="nn">bexchange.web</span> <span class="kn">import</span> <span class="n">util</span> <span class="k">as</span> <span class="n">webutil</span>
-<span class="kn">import</span> <span class="nn">datetime</span>
-<span class="kn">from</span> <span class="nn">http</span> <span class="kn">import</span> <span class="n">client</span> <span class="k">as</span> <span class="n">httplibclient</span>
-<span class="kn">import</span> <span class="nn">urllib.parse</span> <span class="k">as</span> <span class="nn">urlparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTemporaryFile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.web</span><span class="w"> </span><span class="kn">import</span> <span class="n">auth</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.web</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span> <span class="k">as</span> <span class="n">webutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">http</span><span class="w"> </span><span class="kn">import</span> <span class="n">client</span> <span class="k">as</span> <span class="n">httplibclient</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">urlparse</span>
 
-<span class="kn">from</span> <span class="nn">bexchange.net.exceptions</span> <span class="kn">import</span> <span class="n">DuplicateException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.net.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DuplicateException</span>
 
-<span class="kn">from</span> <span class="nn">.util</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.util</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">HttpConflict</span><span class="p">,</span>
     <span class="n">HttpNotAcceptable</span><span class="p">,</span>
     <span class="n">HttpForbidden</span><span class="p">,</span>
@@ -80,14 +80,14 @@
     <span class="n">Response</span><span class="p">,</span>
     <span class="n">TemporaryRedirectResponse</span>
 <span class="p">)</span>
-<span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
-<span class="kn">import</span> <span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.handler&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="post_file">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.post_file">[docs]</a>
-<span class="k">def</span> <span class="nf">post_file</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">post_file</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Receive a file from some party</span>
 
 <span class="sd">    :param ctx: the request context</span>
@@ -117,7 +117,7 @@
 
 <div class="viewcode-block" id="post_dex_file">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.post_dex_file">[docs]</a>
-<span class="k">def</span> <span class="nf">post_dex_file</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">post_dex_file</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;bexchange.handler.post_dex_file(ctx)&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">is_anonymous</span><span class="p">():</span> <span class="c1"># We don&#39;t want unauthorized messages in here unless it has been explicitly allowed</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;post_dex_file: anonymous calls are not allowed&quot;</span><span class="p">)</span>
@@ -138,7 +138,7 @@
 
 <div class="viewcode-block" id="post_json_message">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.post_json_message">[docs]</a>
-<span class="k">def</span> <span class="nf">post_json_message</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">post_json_message</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A trigger message used to trigger different jobs from the outside</span>
 
 <span class="sd">    :param ctx: the request context</span>
@@ -161,7 +161,7 @@
 
 <div class="viewcode-block" id="get_statistics">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.get_statistics">[docs]</a>
-<span class="k">def</span> <span class="nf">get_statistics</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_statistics</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the statistics for modules / sources</span>
 
 <span class="sd">    :param ctx: the request context</span>
@@ -182,7 +182,7 @@
 
 <div class="viewcode-block" id="list_statistic_ids">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.list_statistic_ids">[docs]</a>
-<span class="k">def</span> <span class="nf">list_statistic_ids</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_statistic_ids</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the statistic ids</span>
 
 <span class="sd">    :param ctx: the request context</span>
@@ -203,7 +203,7 @@
 
 <div class="viewcode-block" id="get_server_uptime">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.get_server_uptime">[docs]</a>
-<span class="k">def</span> <span class="nf">get_server_uptime</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_server_uptime</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    :returns the server uptime</span>
 
@@ -219,7 +219,7 @@
 
 <div class="viewcode-block" id="get_server_nodename">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.get_server_nodename">[docs]</a>
-<span class="k">def</span> <span class="nf">get_server_nodename</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_server_nodename</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    :returns the server nodename</span>
 
@@ -235,7 +235,7 @@
 
 <div class="viewcode-block" id="get_server_publickey">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.get_server_publickey">[docs]</a>
-<span class="k">def</span> <span class="nf">get_server_publickey</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_server_publickey</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    :returns the server publickey</span>
 
@@ -251,7 +251,7 @@
 
 <div class="viewcode-block" id="file_arrival">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.file_arrival">[docs]</a>
-<span class="k">def</span> <span class="nf">file_arrival</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_arrival</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns if a file with specified source, object type has arrived within limit</span>
 
 <span class="sd">    :param ctx: the request context</span>
@@ -288,7 +288,7 @@
 
 <div class="viewcode-block" id="supervise">
 <a class="viewcode-back" href="../../../api/bexchange.web.html#bexchange.web.handler.supervise">[docs]</a>
-<span class="k">def</span> <span class="nf">supervise</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">supervise</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Provides functionality for supervising the node</span>
 
 <span class="sd">    :param ctx: the request context</span>
@@ -348,9 +348,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -358,13 +358,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -380,7 +380,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

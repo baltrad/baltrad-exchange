@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.matching.filters &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,13 +59,13 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">from</span> <span class="nn">baltrad.bdbcommon</span> <span class="kn">import</span> <span class="n">oh5</span><span class="p">,</span> <span class="n">expr</span>
-<span class="kn">import</span> <span class="nn">threading</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon</span><span class="w"> </span><span class="kn">import</span> <span class="n">oh5</span><span class="p">,</span> <span class="n">expr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
-<span class="kn">from</span> <span class="nn">baltrad.bdbcommon.oh5</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon.oh5</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Attribute</span><span class="p">,</span>
     <span class="n">Group</span><span class="p">,</span>
     <span class="n">Metadata</span><span class="p">,</span>
@@ -77,15 +77,15 @@
 <span class="c1">#</span>
 <div class="viewcode-block" id="node_filter">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.node_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">node_filter</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">node_filter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">pass</span>
     
 <div class="viewcode-block" id="node_filter.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.node_filter.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Translates a filter object to a list of expression symbols</span>
 <span class="sd">        :return: a list of symbols</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -98,10 +98,10 @@
 <span class="c1">#</span>
 <div class="viewcode-block" id="attribute_filter">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.attribute_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">attribute_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">attribute_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;an attribute filter that is used to match a specific attribute against a value.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param name: The name of the attribute (or a logical name)</span>
 <span class="sd">        :param op: The operation that should be used for comparision</span>
@@ -117,7 +117,7 @@
 <div class="viewcode-block" id="attribute_filter.name_repr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.attribute_filter.name_repr">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Name of this class</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="s2">&quot;attribute_filter&quot;</span></div>
@@ -126,7 +126,7 @@
 <div class="viewcode-block" id="attribute_filter.from_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.attribute_filter.from_value">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Used to create an attribute filter from a dictionary containing the information about this attribute filter. Format is:</span>
 <span class="sd">             {&quot;filter_type&quot;: &quot;attribute_filter&quot;, </span>
 <span class="sd">              &quot;name&quot;: &quot;_bdb/source_name&quot;, </span>
@@ -150,7 +150,7 @@
         <span class="k">return</span> <span class="n">attribute_filter</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span><span class="n">v</span><span class="p">[</span><span class="s2">&quot;operation&quot;</span><span class="p">],</span><span class="n">v</span><span class="p">[</span><span class="s2">&quot;value_type&quot;</span><span class="p">],</span><span class="n">v</span><span class="p">[</span><span class="s2">&quot;value&quot;</span><span class="p">])</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The string representation of this instance.</span>
 <span class="sd">        :return: the string representation</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -158,7 +158,7 @@
 
 <div class="viewcode-block" id="attribute_filter.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.attribute_filter.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an expression to be used when matching against metadata.</span>
 <span class="sd">        :return: The expression</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -170,10 +170,10 @@
 <span class="c1"># And filter</span>
 <div class="viewcode-block" id="and_filter">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.and_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">and_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">and_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;and filter for combining several different expressions</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">childs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">childs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param childs: A list of childs</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -183,7 +183,7 @@
 <div class="viewcode-block" id="and_filter.name_repr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.and_filter.name_repr">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name of this filter</span>
 <span class="sd">        :return: name of this filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -193,7 +193,7 @@
 <div class="viewcode-block" id="and_filter.from_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.and_filter.from_value">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Used to create an and filter from a dictionary containing the information about this and filter. Format is:</span>
 <span class="sd">             {&quot;filter_type&quot;: &quot;and_filter&quot;, </span>
 <span class="sd">              &quot;value&quot;: []}</span>
@@ -212,7 +212,7 @@
         <span class="k">return</span> <span class="n">and_filter</span><span class="p">(</span><span class="n">childs</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The string representation of this instance.</span>
 <span class="sd">        :return: the string representation</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -228,7 +228,7 @@
     
 <div class="viewcode-block" id="and_filter.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.and_filter.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an expression to be used when matching against metadata.</span>
 <span class="sd">        :return: The expression</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -243,10 +243,10 @@
 <span class="c1"># Or filter</span>
 <div class="viewcode-block" id="or_filter">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.or_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">or_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">or_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;or filter for combining several different expressions</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">childs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">childs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param childs: A list of childs</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -256,7 +256,7 @@
 <div class="viewcode-block" id="or_filter.name_repr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.or_filter.name_repr">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name of this filter</span>
 <span class="sd">        :return: name of this filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -266,7 +266,7 @@
 <div class="viewcode-block" id="or_filter.from_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.or_filter.from_value">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Used to create an or filter from a dictionary containing the information about this or filter. Format is:</span>
 <span class="sd">             {&quot;filter_type&quot;: &quot;or_filter&quot;, </span>
 <span class="sd">              &quot;value&quot;: [....]}</span>
@@ -286,7 +286,7 @@
         <span class="k">return</span> <span class="n">or_filter</span><span class="p">(</span><span class="n">childs</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The string representation of this instance.</span>
 <span class="sd">        :return: the string representation</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -301,7 +301,7 @@
 
 <div class="viewcode-block" id="or_filter.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.or_filter.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an expression to be used when matching against metadata.</span>
 <span class="sd">        :return: The expression</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -315,10 +315,10 @@
 <span class="c1"># Not filter</span>
 <div class="viewcode-block" id="not_filter">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.not_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">not_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">not_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;not filter for negating an expression</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param child: A child</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -328,7 +328,7 @@
 <div class="viewcode-block" id="not_filter.name_repr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.not_filter.name_repr">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name of this filter</span>
 <span class="sd">        :return: name of this filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -338,7 +338,7 @@
 <div class="viewcode-block" id="not_filter.from_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.not_filter.from_value">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Used to create a not filter from a dictionary containing the information about this not filter. Format is:</span>
 <span class="sd">             {&quot;filter_type&quot;: &quot;not_filter&quot;, </span>
 <span class="sd">              &quot;value&quot;: ...}</span>
@@ -350,7 +350,7 @@
         <span class="k">return</span> <span class="n">not_filter</span><span class="p">(</span><span class="n">manager</span><span class="o">.</span><span class="n">from_value</span><span class="p">(</span><span class="n">child</span><span class="p">))</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The string representation of this instance.</span>
 <span class="sd">        :return: the string representation</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -360,7 +360,7 @@
 
 <div class="viewcode-block" id="not_filter.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.not_filter.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an expression to be used when matching against metadata.</span>
 <span class="sd">        :return: The expression</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -374,10 +374,10 @@
 <span class="c1"># Always true</span>
 <div class="viewcode-block" id="always_filter">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.always_filter">[docs]</a>
-<span class="k">class</span> <span class="nc">always_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">always_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;always filter for returning true</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param child: A child</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -386,7 +386,7 @@
 <div class="viewcode-block" id="always_filter.name_repr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.always_filter.name_repr">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name of this filter</span>
 <span class="sd">        :return: name of this filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -396,7 +396,7 @@
 <div class="viewcode-block" id="always_filter.from_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.always_filter.from_value">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Used to create a not filter from a dictionary containing the information about this not filter. Format is:</span>
 <span class="sd">             {&quot;filter_type&quot;: &quot;always_filter&quot;}</span>
 
@@ -406,7 +406,7 @@
         <span class="k">return</span> <span class="n">always_filter</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The string representation of this instance.</span>
 <span class="sd">        :return: the string representation</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -415,7 +415,7 @@
 
 <div class="viewcode-block" id="always_filter.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.always_filter.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an expression to be used when matching against metadata.</span>
 <span class="sd">        :return: The expression</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -423,12 +423,48 @@
 </div>
 
 
+<div class="viewcode-block" id="group_filter">
+<a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.group_filter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">group_filter</span><span class="p">(</span><span class="n">node_filter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">inner</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name_repr</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">inner</span>
+
+<div class="viewcode-block" id="group_filter.name_repr">
+<a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.group_filter.name_repr">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_repr</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;group_filter&quot;</span></div>
+
+
+<div class="viewcode-block" id="group_filter.from_value">
+<a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.group_filter.from_value">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Value to group_filter must be a dict&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">&quot;path&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">value</span> <span class="ow">or</span> <span class="s2">&quot;value&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;group_filter must contain path and value&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">group_filter</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">],</span> <span class="n">manager</span><span class="o">.</span><span class="n">from_value</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="s2">&quot;value&quot;</span><span class="p">]))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;group_filter{&quot;path&quot;:&quot;</span><span class="si">%s</span><span class="s1">&quot;, &quot;value&quot;:</span><span class="si">%s</span><span class="s1">}&#39;</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+
+<div class="viewcode-block" id="group_filter.to_xpr">
+<a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.group_filter.to_xpr">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">expr</span><span class="o">.</span><span class="n">symbol</span><span class="p">(</span><span class="s2">&quot;group&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">wrap_json</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">to_xpr</span><span class="p">())]</span></div>
+</div>
+
+
 <div class="viewcode-block" id="filter_manager">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.filter_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">filter_manager</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">filter_manager</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The filter manager is used to create a filter from a dictionary or json entry</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="o">=</span><span class="p">{}</span>
@@ -437,10 +473,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="n">or_filter</span><span class="o">.</span><span class="n">name_repr</span><span class="p">()]</span> <span class="o">=</span> <span class="n">or_filter</span><span class="o">.</span><span class="n">from_value</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="n">not_filter</span><span class="o">.</span><span class="n">name_repr</span><span class="p">()]</span> <span class="o">=</span> <span class="n">not_filter</span><span class="o">.</span><span class="n">from_value</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="n">always_filter</span><span class="o">.</span><span class="n">name_repr</span><span class="p">()]</span> <span class="o">=</span> <span class="n">always_filter</span><span class="o">.</span><span class="n">from_value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="n">group_filter</span><span class="o">.</span><span class="n">name_repr</span><span class="p">()]</span> <span class="o">=</span> <span class="n">group_filter</span><span class="o">.</span><span class="n">from_value</span>
 
 <div class="viewcode-block" id="filter_manager.from_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.filter_manager.from_value">[docs]</a>
-    <span class="k">def</span> <span class="nf">from_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a object from a dictionary if it can be parsed</span>
 <span class="sd">        :param value: The dictionary. If dictionary contains &quot;filter_type&quot; and &quot;value&quot;, an atempt will be made to create the filter&quot;</span>
 <span class="sd">        :return: A filter object on success</span>
@@ -453,7 +490,7 @@
 
 <div class="viewcode-block" id="filter_manager.from_json">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.filter_manager.from_json">[docs]</a>
-    <span class="k">def</span> <span class="nf">from_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a object from a json entry if it can be parsed</span>
 <span class="sd">        :param value: The json entry. If json entry (dictionary) contains &quot;filter_type&quot; and &quot;value&quot;, an atempt will be made to create the filter&quot;</span>
 <span class="sd">        :return: A filter object on success</span>
@@ -466,7 +503,7 @@
     
 <div class="viewcode-block" id="filter_manager.to_json">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.filter_manager.to_json">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a json entry from a filter</span>
 <span class="sd">        :param ifilter: The filter to be jsonifyed...</span>
 <span class="sd">        :return: a filter as a json string</span>
@@ -476,7 +513,7 @@
     
 <div class="viewcode-block" id="filter_manager.to_xpr">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.filters.filter_manager.to_xpr">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xpr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an expression to be used when matching against metadata.</span>
 <span class="sd">        :return: The expression</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -500,9 +537,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -510,13 +547,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -532,7 +569,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

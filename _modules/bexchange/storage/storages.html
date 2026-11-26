@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.storage.storages &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,33 +59,33 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">shutil</span>
-<span class="kn">import</span> <span class="nn">stat</span>
-<span class="kn">import</span> <span class="nn">uuid</span>
-<span class="kn">import</span> <span class="nn">threading</span>
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">abstractmethod</span>
-<span class="kn">import</span> <span class="nn">importlib</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">stat</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span> <span class="nn">bexchange.naming</span> <span class="kn">import</span> <span class="n">namer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.naming</span><span class="w"> </span><span class="kn">import</span> <span class="n">namer</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.server.backend&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="StorageError">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.StorageError">[docs]</a>
-<span class="k">class</span> <span class="nc">StorageError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StorageError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;problem</span>
 <span class="sd">    &quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage">[docs]</a>
-<span class="k">class</span> <span class="nc">storage</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">storage</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for all storages</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">storage</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -93,7 +93,7 @@
 <div class="viewcode-block" id="storage.name">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage.name">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the name identifying this storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -103,7 +103,7 @@
 <div class="viewcode-block" id="storage.store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage.store">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Passes on the file to the storage</span>
 <span class="sd">        :param path: The full path to the file to be stored</span>
 <span class="sd">        :param meta: The meta data for this file.</span>
@@ -114,10 +114,10 @@
 
 <div class="viewcode-block" id="none_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.none_storage">[docs]</a>
-<span class="k">class</span> <span class="nc">none_storage</span><span class="p">(</span><span class="n">storage</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">none_storage</span><span class="p">(</span><span class="n">storage</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple storage that does nothing</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param name: The name identifying this storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -126,7 +126,7 @@
 
 <div class="viewcode-block" id="none_storage.store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.none_storage.store">[docs]</a>
-    <span class="k">def</span> <span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Does nothing but prints that a file would have been stored</span>
 <span class="sd">        :param path: The full path to the file to be stored</span>
 <span class="sd">        :param meta: The meta data for this file.</span>
@@ -136,7 +136,7 @@
 
 <div class="viewcode-block" id="none_storage.name">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.none_storage.name">[docs]</a>
-    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the name identifying this storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -146,8 +146,8 @@
 
 <div class="viewcode-block" id="file_store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.file_store">[docs]</a>
-<span class="k">class</span> <span class="nc">file_store</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">name_pattern</span><span class="p">,</span> <span class="n">naming_operations</span><span class="o">=</span><span class="p">[],</span> <span class="n">simulate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">keep_same_name</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fail_on_missing_placeholder</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">keep_missing_placeholder</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">replace_slash_in_placeholder</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">file_store</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">name_pattern</span><span class="p">,</span> <span class="n">naming_operations</span><span class="o">=</span><span class="p">[],</span> <span class="n">simulate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">keep_same_name</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fail_on_missing_placeholder</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">keep_missing_placeholder</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">replace_slash_in_placeholder</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name_pattern</span> <span class="o">=</span> <span class="n">name_pattern</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">namer</span> <span class="o">=</span> <span class="n">namer</span><span class="o">.</span><span class="n">metadata_namer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_pattern</span><span class="p">)</span>
@@ -161,11 +161,11 @@
     
 <div class="viewcode-block" id="file_store.store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.file_store.store">[docs]</a>
-    <span class="k">def</span> <span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">oname</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">/</span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">namer</span><span class="o">.</span><span class="n">name</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fail_on_missing_placeholder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_keep_missing_placeholder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replace_slash_in_placeholder</span><span class="p">))</span>
         <span class="k">except</span> <span class="n">namer</span><span class="o">.</span><span class="n">NamerError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">StorageError</span><span class="p">(</span><span class="s2">&quot;Failed naming&quot;</span><span class="p">)</span> <span class="kn">from</span> <span class="nn">e</span>
+            <span class="k">raise</span> <span class="n">StorageError</span><span class="p">(</span><span class="s2">&quot;Failed naming&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulate</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;[SIMULATE]: Stored file:  </span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">oname</span><span class="p">)</span>
             <span class="k">return</span>
@@ -184,7 +184,7 @@
 
 <div class="viewcode-block" id="file_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.file_storage">[docs]</a>
-<span class="k">class</span> <span class="nc">file_storage</span><span class="p">(</span><span class="n">storage</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">file_storage</span><span class="p">(</span><span class="n">storage</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A basic file storage that allows separation of files based on object types. A typical structure passed to kwargs would be</span>
 
 <span class="sd">    &quot;structure&quot;: [</span>
@@ -196,7 +196,7 @@
 <span class="sd">        &quot;name_pattern&quot;:&quot;${_baltrad/datetime_l:15:%Y/%m/%d/%H/%M}/${_bdb/source:NOD}_${/what/object}.tolower()_${/what/date}T${/what/time}Z.h5&quot;</span>
 <span class="sd">      }]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param name: The name of this storage</span>
 <span class="sd">        :param backend: The backend (NOT USED)</span>
@@ -238,7 +238,7 @@
 
 <div class="viewcode-block" id="file_storage.get_attribute_value">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.file_storage.get_attribute_value">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_attribute_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_attribute_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: Name of attribute</span>
 <span class="sd">        :param meta: Metadata from where value for name should be taken</span>
@@ -252,7 +252,7 @@
 
 <div class="viewcode-block" id="file_storage.store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.file_storage.store">[docs]</a>
-    <span class="k">def</span> <span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Stores a file in the correct directory structure</span>
 <span class="sd">        :param path: The path to the file to be stored</span>
 <span class="sd">        :param meta: The meta data for the file</span>
@@ -269,7 +269,7 @@
 
 <div class="viewcode-block" id="file_storage.name">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.file_storage.name">[docs]</a>
-    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the name of this storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -279,13 +279,13 @@
 
 <div class="viewcode-block" id="simple_rotating_file_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.simple_rotating_file_storage">[docs]</a>
-<span class="k">class</span> <span class="nc">simple_rotating_file_storage</span><span class="p">(</span><span class="n">storage</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">simple_rotating_file_storage</span><span class="p">(</span><span class="n">storage</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A very simple rotating file storage that keeps a limited number of files in a single folder. The files will get two different names. Either:</span>
 <span class="sd">    ${_baltrad/source_name}_scan_${/dataset1/where/elangle}_${/what/date}T${/what/time}.h5  - for scans</span>
 <span class="sd">    ${_baltrad/source_name}_${/what/object}.tolower()_${/what/date}T${/what/time}.h5        - for any other file type</span>
 <span class="sd">    NOTE! The number of files can be set to a maximum of 500</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param name: The name of this storage</span>
 <span class="sd">        :param backend: The backend (NOT USED)</span>
@@ -317,7 +317,7 @@
 
 <div class="viewcode-block" id="simple_rotating_file_storage.get_attribute_value">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.simple_rotating_file_storage.get_attribute_value">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_attribute_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_attribute_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: Name of attribute</span>
 <span class="sd">        :param meta: Metadata from where value for name should be taken</span>
@@ -331,7 +331,7 @@
 
 <div class="viewcode-block" id="simple_rotating_file_storage.store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.simple_rotating_file_storage.store">[docs]</a>
-    <span class="k">def</span> <span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Stores a file in the correct directory structure</span>
 <span class="sd">        :param path: The path to the file to be stored</span>
 <span class="sd">        :param meta: The meta data for the file</span>
@@ -347,7 +347,7 @@
 
 <div class="viewcode-block" id="simple_rotating_file_storage.name">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.simple_rotating_file_storage.name">[docs]</a>
-    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the name of this storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -356,7 +356,7 @@
     
 <div class="viewcode-block" id="simple_rotating_file_storage.trim_folder">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.simple_rotating_file_storage.trim_folder">[docs]</a>
-    <span class="k">def</span> <span class="nf">trim_folder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">trim_folder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">lock</span><span class="p">:</span>
             <span class="n">paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">iterdir</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getmtime</span><span class="p">)</span>
             <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_number_of_files</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -367,17 +367,17 @@
 
 <div class="viewcode-block" id="storage_manager">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">storage_manager</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">storage_manager</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; The storage manager</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="o">=</span><span class="p">{}</span>
     
 <div class="viewcode-block" id="storage_manager.add_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.add_storage">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storage</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storage</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Adds a storage instance to the internal list</span>
 <span class="sd">        :param storage: The created storage that is a subclass of  bexchange.storage.storages.storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -386,7 +386,7 @@
     
 <div class="viewcode-block" id="storage_manager.get_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.get_storage">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: Name of the storage</span>
 <span class="sd">        :return: the storage with provided name</span>
@@ -396,7 +396,7 @@
     
 <div class="viewcode-block" id="storage_manager.has_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.has_storage">[docs]</a>
-    <span class="k">def</span> <span class="nf">has_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: Name of the storage</span>
 <span class="sd">        :return: if there is a storage with specified name</span>
@@ -406,7 +406,7 @@
     
 <div class="viewcode-block" id="storage_manager.remove_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.remove_storage">[docs]</a>
-    <span class="k">def</span> <span class="nf">remove_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param name: Name of the storage</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -418,7 +418,7 @@
 
 <div class="viewcode-block" id="storage_manager.store">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.store">[docs]</a>
-    <span class="k">def</span> <span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores a file in the specified storage.</span>
 <span class="sd">        :param name: Name in which the file should be stored</span>
 <span class="sd">        :param path: The file name that should be stored</span>
@@ -430,7 +430,7 @@
 <div class="viewcode-block" id="storage_manager.create_storage">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.create_storage">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">create_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">extra_arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_storage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">extra_arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an instance of clz with specified arguments</span>
 <span class="sd">        :param clz: class name specified as &lt;module&gt;.&lt;classname&gt;</span>
 <span class="sd">        :param arguments: a list of arguments that should be used to initialize the class       </span>
@@ -448,7 +448,7 @@
 <div class="viewcode-block" id="storage_manager.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.storage.html#bexchange.storage.storages.storage_manager.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a storage from the specified configuration if it is possible</span>
 
 <span class="sd">        :param config: A runner config pattern. Should at least contain the following</span>
@@ -477,9 +477,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -487,13 +487,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -509,7 +509,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

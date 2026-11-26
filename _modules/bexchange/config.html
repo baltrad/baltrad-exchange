@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.config &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,34 +59,34 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">from</span> <span class="nn">baltradutils</span> <span class="kn">import</span> <span class="n">jprops</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltradutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">jprops</span>
 
 <span class="n">_undefined</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Error">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Error">[docs]</a>
-<span class="k">class</span> <span class="nc">Error</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;base configuration error&quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="PropertyLookupError">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.PropertyLookupError">[docs]</a>
-<span class="k">class</span> <span class="nc">PropertyLookupError</span><span class="p">(</span><span class="n">Error</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PropertyLookupError</span><span class="p">(</span><span class="n">Error</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;property not found</span>
 <span class="sd">    &quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="PropertyValueError">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.PropertyValueError">[docs]</a>
-<span class="k">class</span> <span class="nc">PropertyValueError</span><span class="p">(</span><span class="n">Error</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PropertyValueError</span><span class="p">(</span><span class="n">Error</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;invalid property value</span>
 <span class="sd">    &quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="Properties">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties">[docs]</a>
-<span class="k">class</span> <span class="nc">Properties</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Properties</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param values: initial set of values</span>
 <span class="sd">        :type values: :class:`dict`</span>
@@ -98,12 +98,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_prefix</span> <span class="o">=</span> <span class="n">prefix</span>
     
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">prefix</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prefix</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prefix</span>
     
 <div class="viewcode-block" id="Properties.dictionary">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.dictionary">[docs]</a>
-    <span class="k">def</span> <span class="nf">dictionary</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dictionary</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return: returns the internal dictionary</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -112,7 +112,7 @@
 
 <div class="viewcode-block" id="Properties.get">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.get">[docs]</a>
-    <span class="k">def</span> <span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get the value associated with the key</span>
 
 <span class="sd">        :param key: the key for which to look up the value</span>
@@ -131,7 +131,7 @@
     
 <div class="viewcode-block" id="Properties.get_int">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.get_int">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_int</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_int</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get int value associated with the key</span>
 
 <span class="sd">        :param key: the key for which to look up the value</span>
@@ -155,7 +155,7 @@
     
 <div class="viewcode-block" id="Properties.get_list">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.get_list">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get list of values associated with the key</span>
 
 <span class="sd">        :param key: the key for which to look up the value</span>
@@ -176,7 +176,7 @@
     
 <div class="viewcode-block" id="Properties.get_boolean">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.get_boolean">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_boolean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_boolean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_undefined</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get boolean value associated with the key</span>
 
 <span class="sd">        :param key: the key for which to look up the value</span>
@@ -200,7 +200,7 @@
             <span class="k">raise</span> <span class="n">PropertyValueError</span><span class="p">(</span><span class="s2">&quot;can&#39;t parse boolean from: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">value</span><span class="p">)</span></div>
 
     
-    <span class="k">def</span> <span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get the value associated with the key</span>
 
 <span class="sd">        :param key: the key for which to look up the value</span>
@@ -215,7 +215,7 @@
     
 <div class="viewcode-block" id="Properties.filter">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.filter">[docs]</a>
-    <span class="k">def</span> <span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;apply a prefix to the key lookups</span>
 
 <span class="sd">        :param prefix: the prefix to apply</span>
@@ -226,7 +226,7 @@
     
 <div class="viewcode-block" id="Properties.get_keys">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.get_keys">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get available keys</span>
 
 <span class="sd">        :return: list of keys matching for current prefix</span>
@@ -240,7 +240,7 @@
             
 <div class="viewcode-block" id="Properties.get_full_key">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.get_full_key">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_full_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_full_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;get a full key corresponding to this &#39;filtered&#39; key</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prefix</span> <span class="o">+</span> <span class="n">key</span></div>
@@ -249,7 +249,7 @@
 <div class="viewcode-block" id="Properties.load">
 <a class="viewcode-back" href="../../api/bexchange.html#bexchange.config.Properties.load">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Loads a property file</span>
 <span class="sd">        :param path: the property file to read</span>
 <span class="sd">        :return: a new :class:`Properties` instance </span>
@@ -264,9 +264,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../search.html" method="get">
@@ -274,13 +274,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -296,7 +296,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

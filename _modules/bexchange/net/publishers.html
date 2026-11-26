@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.net.publishers &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,26 +59,26 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-<span class="kn">from</span> <span class="nn">bexchange.client</span> <span class="kn">import</span> <span class="n">rest</span>
-<span class="kn">from</span> <span class="nn">threading</span> <span class="kn">import</span> <span class="n">Thread</span><span class="p">,</span> <span class="n">Condition</span>
-<span class="kn">from</span> <span class="nn">queue</span> <span class="kn">import</span> <span class="n">Queue</span><span class="p">,</span> <span class="n">Full</span><span class="p">,</span> <span class="n">Empty</span>
-<span class="kn">import</span> <span class="nn">http.client</span> <span class="k">as</span> <span class="nn">httplib</span>
-<span class="kn">import</span> <span class="nn">ftplib</span>
-<span class="kn">import</span> <span class="nn">urllib.parse</span> <span class="k">as</span> <span class="nn">urlparse</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">datetime</span><span class="o">,</span> <span class="nn">time</span>
-<span class="kn">import</span> <span class="nn">base64</span>
-<span class="kn">import</span> <span class="nn">importlib</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching</span> <span class="kn">import</span> <span class="n">filters</span>
-<span class="kn">from</span> <span class="nn">bexchange.matching.filters</span> <span class="kn">import</span> <span class="n">filter_manager</span>
-<span class="kn">from</span> <span class="nn">tempfile</span> <span class="kn">import</span> <span class="n">NamedTemporaryFile</span>
-<span class="kn">import</span> <span class="nn">shutil</span>
-<span class="kn">from</span> <span class="nn">bexchange.decorators.decorator</span> <span class="kn">import</span> <span class="n">decorator_manager</span>
-<span class="kn">from</span> <span class="nn">bexchange.net.connections</span> <span class="kn">import</span> <span class="n">connection_manager</span>
-<span class="kn">from</span> <span class="nn">bexchange.statistics.statistics</span> <span class="kn">import</span> <span class="n">statistics_manager</span>
-<span class="kn">from</span> <span class="nn">bexchange</span> <span class="kn">import</span> <span class="n">util</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">rest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Thread</span><span class="p">,</span> <span class="n">Condition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">queue</span><span class="w"> </span><span class="kn">import</span> <span class="n">Queue</span><span class="p">,</span> <span class="n">Full</span><span class="p">,</span> <span class="n">Empty</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">http.client</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">httplib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ftplib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">urlparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">filters</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.matching.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTemporaryFile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.decorators.decorator</span><span class="w"> </span><span class="kn">import</span> <span class="n">decorator_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.net.connections</span><span class="w"> </span><span class="kn">import</span> <span class="n">connection_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange.statistics.statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">statistics_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bexchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;bexchange.net.publishers&quot;</span><span class="p">)</span>
 
@@ -87,10 +87,10 @@
 <span class="c1">#</span>
 <div class="viewcode-block" id="publisher">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher">[docs]</a>
-<span class="k">class</span> <span class="nc">publisher</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">publisher</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class used by all publishers</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">,</span> <span class="n">connections</span><span class="p">,</span> <span class="n">decorators</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">,</span> <span class="n">connections</span><span class="p">,</span> <span class="n">decorators</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;constructor</span>
 
 <span class="sd">        :param backend: The backend implementation</span>
@@ -111,7 +111,7 @@
     
 <div class="viewcode-block" id="publisher.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;publishes a file</span>
 
 <span class="sd">        :param file: The temp file instance</span>
@@ -123,7 +123,7 @@
     
 <div class="viewcode-block" id="publisher.backend">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.backend">[docs]</a>
-    <span class="k">def</span> <span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the backend</span>
 <span class="sd">        :return: the backend</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -132,7 +132,7 @@
     
 <div class="viewcode-block" id="publisher.name">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.name">[docs]</a>
-    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name</span>
 <span class="sd">        :return: the name</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -141,7 +141,7 @@
     
 <div class="viewcode-block" id="publisher.active">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.active">[docs]</a>
-    <span class="k">def</span> <span class="nf">active</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">active</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns if this publication is active or not</span>
 <span class="sd">        :return: if this publication is active or not</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -150,7 +150,7 @@
     
 <div class="viewcode-block" id="publisher.origin">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.origin">[docs]</a>
-    <span class="k">def</span> <span class="nf">origin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">origin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :return the list of origins that should trigger this publication</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -159,7 +159,7 @@
 
 <div class="viewcode-block" id="publisher.filter">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.filter">[docs]</a>
-    <span class="k">def</span> <span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the filter</span>
 <span class="sd">        :return: the filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -168,7 +168,7 @@
     
 <div class="viewcode-block" id="publisher.connections">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.connections">[docs]</a>
-    <span class="k">def</span> <span class="nf">connections</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">connections</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the connection(s)</span>
 <span class="sd">        :return: the connection(s)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -177,7 +177,7 @@
     
 <div class="viewcode-block" id="publisher.decorators">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.decorators">[docs]</a>
-    <span class="k">def</span> <span class="nf">decorators</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorators</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the decorator(s)</span>
 <span class="sd">        :return: the decorator(s)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -186,7 +186,7 @@
 
 <div class="viewcode-block" id="publisher.initialize">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.initialize">[docs]</a>
-    <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the publisher before it is started.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">pass</span></div>
@@ -194,7 +194,7 @@
 
 <div class="viewcode-block" id="publisher.start">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.start">[docs]</a>
-    <span class="k">def</span> <span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;A publisher should most likely be managing threads and as such a start method is needed</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Not implemented&quot;</span><span class="p">)</span></div>
@@ -202,7 +202,7 @@
 
 <div class="viewcode-block" id="publisher.stop">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher.stop">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;A publisher should most likely be managing threads and as such a stop method is needed joining the threads</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Not implemented&quot;</span><span class="p">)</span></div>
@@ -211,18 +211,18 @@
 
 <div class="viewcode-block" id="pubQueueShutdown">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.pubQueueShutdown">[docs]</a>
-<span class="k">class</span> <span class="nc">pubQueueShutdown</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">pubQueueShutdown</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;thrown to indicate that an entry already exists</span>
 <span class="sd">    &quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="pubQueue">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.pubQueue">[docs]</a>
-<span class="k">class</span> <span class="nc">pubQueue</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">pubQueue</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper around queue.Queue to be able to shutdown. This will be supported in python 3.13 but for now</span>
 <span class="sd">    this will be enough.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        :param qs: max queue size</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -232,7 +232,7 @@
 
 <div class="viewcode-block" id="pubQueue.put">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.pubQueue.put">[docs]</a>
-    <span class="k">def</span> <span class="nf">put</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Puts an item into the queue without blocking.</span>
 <span class="sd">        If queue is shutdown, the item will not be added to the queue and this will be done silently</span>
 <span class="sd">        :param item: the item to add to the queue</span>
@@ -247,7 +247,7 @@
  
 <div class="viewcode-block" id="pubQueue.get">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.pubQueue.get">[docs]</a>
-    <span class="k">def</span> <span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">waittime</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">waittime</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns an item from the queue. The wait time is the time in seconds the</span>
 <span class="sd">        thread should wait in the condition until checking for any new item in the queue.</span>
 <span class="sd">        This condition will be notified whenever put or shutdown is called.</span>
@@ -267,7 +267,7 @@
 
 <div class="viewcode-block" id="pubQueue.task_done">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.pubQueue.task_done">[docs]</a>
-    <span class="k">def</span> <span class="nf">task_done</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">task_done</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Call this when task grabbed from queue is finished</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_queue</span><span class="o">.</span><span class="n">task_done</span><span class="p">()</span></div>
@@ -275,7 +275,7 @@
 
 <div class="viewcode-block" id="pubQueue.shutdown">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.pubQueue.shutdown">[docs]</a>
-    <span class="k">def</span> <span class="nf">shutdown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shutdown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Shuts down the queue.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_condition</span><span class="p">:</span>
@@ -286,10 +286,10 @@
 
 <div class="viewcode-block" id="standard_publisher">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher">[docs]</a>
-<span class="k">class</span> <span class="nc">standard_publisher</span><span class="p">(</span><span class="n">publisher</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">standard_publisher</span><span class="p">(</span><span class="n">publisher</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Standard publisher used for most situations. Provides two arguments. One is threads. The other is queue_size.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">,</span> <span class="n">connections</span><span class="p">,</span> <span class="n">decorators</span><span class="p">,</span> <span class="n">extra_arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">ifilter</span><span class="p">,</span> <span class="n">connections</span><span class="p">,</span> <span class="n">decorators</span><span class="p">,</span> <span class="n">extra_arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;constructor</span>
 
 <span class="sd">        :param backend: The backend implementation</span>
@@ -328,7 +328,7 @@
 
 <div class="viewcode-block" id="standard_publisher.publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">meta</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Passes on a file to the consumer queue that will be consumed and passed on to the connections.</span>
 <span class="sd">        :param file: Actual file to be duplicated and sent.</span>
 <span class="sd">        :param meta: The metadata to be verified by the connections</span>
@@ -386,7 +386,7 @@
 
 <div class="viewcode-block" id="standard_publisher.do_publish">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.do_publish">[docs]</a>
-    <span class="k">def</span> <span class="nf">do_publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tmpfile</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">startTime</span><span class="p">,</span> <span class="n">queueInsertTime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tmpfile</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">startTime</span><span class="p">,</span> <span class="n">queueInsertTime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Passes a file to all connections</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">queuePopTime</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
@@ -404,7 +404,7 @@
 
 <div class="viewcode-block" id="standard_publisher.handle_consumer_file">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.handle_consumer_file">[docs]</a>
-    <span class="k">def</span> <span class="nf">handle_consumer_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tmpfile</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">startTime</span><span class="p">,</span> <span class="n">queueInsertTime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_consumer_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tmpfile</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">startTime</span><span class="p">,</span> <span class="n">queueInsertTime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Will handle the file that the consumer retrieved from the queue</span>
 <span class="sd">        :param self: self</span>
 <span class="sd">        :param tmpfile: the tmp file</span>
@@ -422,7 +422,7 @@
 
 <div class="viewcode-block" id="standard_publisher.consumer">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.consumer">[docs]</a>
-    <span class="k">def</span> <span class="nf">consumer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">consumer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; The consumer called by the individual threads. Will grab one entry from the queue and pass it on to the connections.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">_running</span><span class="p">:</span>
@@ -440,7 +440,7 @@
 
 <div class="viewcode-block" id="standard_publisher.initialize">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.initialize">[docs]</a>
-    <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the publisher before it is started.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">standard_publisher</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span></div>
@@ -448,7 +448,7 @@
 
 <div class="viewcode-block" id="standard_publisher.start">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.start">[docs]</a>
-    <span class="k">def</span> <span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot; Starts all consumer threads as daemon threads</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_running</span> <span class="o">=</span> <span class="kc">True</span>        
@@ -461,7 +461,7 @@
 
 <div class="viewcode-block" id="standard_publisher.stop">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.standard_publisher.stop">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Joins the threads</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Stopping publisher&quot;</span><span class="p">)</span>
@@ -483,10 +483,10 @@
 
 <div class="viewcode-block" id="publisher_manager">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher_manager">[docs]</a>
-<span class="k">class</span> <span class="nc">publisher_manager</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">publisher_manager</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The manager used for creating publishers from configuration</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">pass</span>
@@ -494,7 +494,7 @@
 <div class="viewcode-block" id="publisher_manager.create_publisher">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher_manager.create_publisher">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">create_publisher</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">connections</span><span class="p">,</span> <span class="n">decorators</span><span class="p">,</span> <span class="n">extra_arguments</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_publisher</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">clz</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">connections</span><span class="p">,</span> <span class="n">decorators</span><span class="p">,</span> <span class="n">extra_arguments</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates an instance of clz with specified arguments</span>
 <span class="sd">        :param clz: class name specified as &lt;module&gt;.&lt;classname&gt;</span>
 <span class="sd">        :param arguments: a list of arguments that should be used to initialize the class       </span>
@@ -512,7 +512,7 @@
 <div class="viewcode-block" id="publisher_manager.from_conf">
 <a class="viewcode-back" href="../../../api/bexchange.net.html#bexchange.net.publishers.publisher_manager.from_conf">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_conf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates the publisher instance from provided configuration.</span>
 <span class="sd">        :param config: The json config in a dict</span>
 <span class="sd">        :param backend: The backend the publisher shall have access to</span>
@@ -589,9 +589,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -599,13 +599,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -621,7 +621,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

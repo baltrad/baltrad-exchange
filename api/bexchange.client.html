@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>bexchange.client package &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../genindex.html" />
@@ -18,7 +18,7 @@
     <link rel="next" title="bexchange.db package" href="bexchange.db.html" />
     <link rel="prev" title="bexchange.auth package" href="bexchange.auth.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -54,12 +54,12 @@
 <span id="bexchange-client-cfgcmd-module"></span><h2>bexchange.client.cfgcmd module<a class="headerlink" href="#module-bexchange.client.cfgcmd" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.Command">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>command-line client command interface</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.Command.execute">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.execute" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.execute" title="Link to this definition">¶</a></dt>
 <dd><p>execute this command</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -73,12 +73,12 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.Command.get_commands">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_commands</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.get_commands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.get_commands" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_commands</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.get_commands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.get_commands" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.Command.get_implementation_by_name">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_implementation_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.get_implementation_by_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.get_implementation_by_name" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_implementation_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.get_implementation_by_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.get_implementation_by_name" title="Link to this definition">¶</a></dt>
 <dd><p>get an implementing class by name</p>
 <p>the implementing class is looked up from ‘bexchange.config.commands’
 entry point.</p>
@@ -91,14 +91,14 @@ entry point.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.Command.update_optionparser">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">update_optionparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.update_optionparser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.update_optionparser" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">update_optionparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#Command.update_optionparser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.Command.update_optionparser" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.CreateKeys">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">CreateKeys</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#CreateKeys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.CreateKeys" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">CreateKeys</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#CreateKeys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.CreateKeys" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cfgcmd.Command" title="bexchange.client.cfgcmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.CreateKeys.create_crypto_key">
@@ -138,7 +138,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.CreatePublication">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">CreatePublication</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#CreatePublication"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.CreatePublication" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">CreatePublication</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#CreatePublication"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.CreatePublication" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cfgcmd.Command" title="bexchange.client.cfgcmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.CreatePublication.execute">
@@ -163,7 +163,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.CreateSubscription">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">CreateSubscription</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#CreateSubscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.CreateSubscription" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">CreateSubscription</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#CreateSubscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.CreateSubscription" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cfgcmd.Command" title="bexchange.client.cfgcmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.CreateSubscription.README">
@@ -193,13 +193,13 @@ entry point.</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.ExecutionError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">ExecutionError</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#ExecutionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.ExecutionError" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">ExecutionError</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#ExecutionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.ExecutionError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.SendDexFile">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">SendDexFile</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#SendDexFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.SendDexFile" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">SendDexFile</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#SendDexFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.SendDexFile" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cfgcmd.Command" title="bexchange.client.cfgcmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.SendDexFile.execute">
@@ -224,7 +224,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.SendDexKey">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">SendDexKey</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#SendDexKey"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.SendDexKey" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">SendDexKey</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#SendDexKey"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.SendDexKey" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cfgcmd.Command" title="bexchange.client.cfgcmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.SendDexKey.execute">
@@ -249,7 +249,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.TestFilter">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">TestFilter</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#TestFilter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.TestFilter" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cfgcmd.</span></span><span class="sig-name descname"><span class="pre">TestFilter</span></span><a class="reference internal" href="../_modules/bexchange/client/cfgcmd.html#TestFilter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cfgcmd.TestFilter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cfgcmd.Command" title="bexchange.client.cfgcmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cfgcmd.TestFilter.execute">
@@ -282,7 +282,7 @@ entry point.</p>
 <span id="bexchange-client-cmd-module"></span><h2>bexchange.client.cmd module<a class="headerlink" href="#module-bexchange.client.cmd" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.BatchTest">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">BatchTest</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#BatchTest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.BatchTest" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">BatchTest</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#BatchTest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.BatchTest" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bexchange.client.cmd.BatchTest.SRC_MAPPING">
@@ -323,12 +323,12 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Command">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>command-line client command interface</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Command.execute">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">database</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.execute" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">database</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.execute" title="Link to this definition">¶</a></dt>
 <dd><p>execute this command</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -343,12 +343,12 @@ entry point.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Command.get_commands">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_commands</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.get_commands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.get_commands" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_commands</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.get_commands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.get_commands" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Command.get_implementation_by_name">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_implementation_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.get_implementation_by_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.get_implementation_by_name" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_implementation_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.get_implementation_by_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.get_implementation_by_name" title="Link to this definition">¶</a></dt>
 <dd><p>get an implementing class by name</p>
 <p>the implementing class is looked up from ‘baltrad.bdbclient.commands’
 entry point.</p>
@@ -361,20 +361,20 @@ entry point.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Command.update_optionparser">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">update_optionparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.update_optionparser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.update_optionparser" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">update_optionparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Command.update_optionparser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Command.update_optionparser" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="bexchange.client.cmd.ExecutionError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">ExecutionError</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#ExecutionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.ExecutionError" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">ExecutionError</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#ExecutionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.ExecutionError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.FileArrival">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">FileArrival</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#FileArrival"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.FileArrival" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">FileArrival</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#FileArrival"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.FileArrival" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.FileArrival.execute">
@@ -400,7 +400,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.GetStatistics">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">GetStatistics</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#GetStatistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.GetStatistics" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">GetStatistics</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#GetStatistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.GetStatistics" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.GetStatistics.execute">
@@ -426,7 +426,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.ListStatisticIds">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">ListStatisticIds</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#ListStatisticIds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.ListStatisticIds" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">ListStatisticIds</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#ListStatisticIds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.ListStatisticIds" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.ListStatisticIds.execute">
@@ -452,7 +452,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.PostJsonMessage">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">PostJsonMessage</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#PostJsonMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.PostJsonMessage" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">PostJsonMessage</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#PostJsonMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.PostJsonMessage" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.PostJsonMessage.execute">
@@ -478,7 +478,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.ServerInfo">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">ServerInfo</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#ServerInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.ServerInfo" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">ServerInfo</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#ServerInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.ServerInfo" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.ServerInfo.execute">
@@ -504,7 +504,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.StoreFile">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">StoreFile</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#StoreFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.StoreFile" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">StoreFile</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#StoreFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.StoreFile" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.StoreFile.execute">
@@ -530,7 +530,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Supervise">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">Supervise</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Supervise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Supervise" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.cmd.</span></span><span class="sig-name descname"><span class="pre">Supervise</span></span><a class="reference internal" href="../_modules/bexchange/client/cmd.html#Supervise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.cmd.Supervise" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.cmd.Command" title="bexchange.client.cmd.Command"><code class="xref py py-class docutils literal notranslate"><span class="pre">Command</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.cmd.Supervise.execute">
@@ -559,11 +559,11 @@ entry point.</p>
 <span id="bexchange-client-rest-module"></span><h2>bexchange.client.rest module<a class="headerlink" href="#module-bexchange.client.rest" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.Auth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">Auth</span></span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Auth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Auth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">Auth</span></span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Auth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Auth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bexchange.client.rest.Auth.add_credentials">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">add_credentials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">req</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Auth.add_credentials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Auth.add_credentials" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">add_credentials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">req</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Auth.add_credentials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Auth.add_credentials" title="Link to this definition">¶</a></dt>
 <dd><p>add authorization credentials to the request</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -576,7 +576,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.CryptoAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">CryptoAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#CryptoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.CryptoAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">CryptoAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#CryptoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.CryptoAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.rest.Auth" title="bexchange.client.rest.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>authenicate by signing messages with internal crypto-functionality</p>
 <dl class="py method">
@@ -594,7 +594,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.NoAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">NoAuth</span></span><a class="reference internal" href="../_modules/bexchange/client/rest.html#NoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.NoAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">NoAuth</span></span><a class="reference internal" href="../_modules/bexchange/client/rest.html#NoAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.NoAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.rest.Auth" title="bexchange.client.rest.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>no authentication</p>
 <dl class="py method">
@@ -612,13 +612,13 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.Request">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">Request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Request" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">Request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Request" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.Response">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">Response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Response" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">Response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#Response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.Response" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A response where the body has already been read and the connection has been closed.</p>
 <dl class="py method">
@@ -630,7 +630,7 @@ entry point.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.RestfulServer">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">RestfulServer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">server_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#RestfulServer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.RestfulServer" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">RestfulServer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">server_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#RestfulServer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.RestfulServer" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Access database over the RESTful interface</p>
 <dl class="py method">
@@ -701,7 +701,7 @@ a socket with unread data makes the tcp stack send RST instead of FIN.
 
 <dl class="py class">
 <dt class="sig sig-object py" id="bexchange.client.rest.TinkAuth">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">TinkAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#TinkAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.TinkAuth" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bexchange.client.rest.</span></span><span class="sig-name descname"><span class="pre">TinkAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/bexchange/client/rest.html#TinkAuth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bexchange.client.rest.TinkAuth" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#bexchange.client.rest.Auth" title="bexchange.client.rest.Auth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></a></p>
 <p>authenicate by signing messages with Tink</p>
 <dl class="py method">
@@ -735,7 +735,7 @@ a socket with unread data makes the tcp stack send RST instead of FIN.
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -902,7 +902,7 @@ a socket with unread data makes the tcp stack send RST instead of FIN.
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -910,13 +910,13 @@ a socket with unread data makes the tcp stack send RST instead of FIN.
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -939,7 +939,7 @@ a socket with unread data makes the tcp stack send RST instead of FIN.
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

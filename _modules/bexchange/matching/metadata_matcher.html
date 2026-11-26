@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bexchange.matching.metadata_matcher &#8212; baltrad-exchange 0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=2bf1fcf8" />
     
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -59,33 +59,67 @@
 <span class="c1">## @file</span>
 <span class="c1">## @author Anders Henja, SMHI</span>
 <span class="c1">## @date 2021-08-18</span>
-<span class="kn">import</span> <span class="nn">operator</span>
-<span class="kn">import</span> <span class="nn">threading</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">re</span><span class="o">,</span> <span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">operator</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">datetime</span>
 
-<span class="kn">from</span> <span class="nn">baltrad.bdbcommon</span> <span class="kn">import</span> <span class="n">expr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon</span><span class="w"> </span><span class="kn">import</span> <span class="n">expr</span>
 
-<span class="kn">from</span> <span class="nn">baltrad.bdbcommon.oh5</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon.oh5</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Source</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baltrad.bdbcommon.oh5.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">NodeIterator</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_kind_matches</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">segment</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">segment</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">segment</span><span class="p">)</span> <span class="ow">and</span> <span class="n">name</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">segment</span><span class="p">):]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_collect_group_ends</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">out</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_kind_matches</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">segments</span><span class="p">[</span><span class="n">idx</span><span class="p">]):</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">segments</span><span class="p">):</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span><span class="p">():</span>
+        <span class="n">_collect_group_ends</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_collect_group_ends_anywhere</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">out</span><span class="p">):</span>
+    <span class="n">_collect_group_ends</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span><span class="p">():</span>
+        <span class="n">_collect_group_ends_anywhere</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_scoped_metadata</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span> <span class="o">=</span> <span class="n">metadata</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_node</span> <span class="o">=</span> <span class="n">node</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_node</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">iternodes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">NodeIterator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_node</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 
 <span class="c1">##</span>
 <span class="c1"># Used for matching metadata against an expression</span>
 <span class="c1">#</span>
 <div class="viewcode-block" id="metadata_matcher">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher">[docs]</a>
-<span class="k">class</span> <span class="nc">metadata_matcher</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">metadata_matcher</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Used for matching metadata against an expression</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">init_evaluator</span><span class="p">()</span>
   
 <div class="viewcode-block" id="metadata_matcher.init_evaluator">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.init_evaluator">[docs]</a>
-    <span class="k">def</span> <span class="nf">init_evaluator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_evaluator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets up all operations available for the filter</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">evaluator</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">Evaluator</span><span class="p">()</span>
@@ -119,7 +153,7 @@
     
 <div class="viewcode-block" id="metadata_matcher.find_value">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.find_value">[docs]</a>
-    <span class="k">def</span> <span class="nf">find_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ttype</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ttype</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Finds a value within the metadata with specified name</span>
 <span class="sd">        :param name: The name that is requested</span>
 <span class="sd">        :param ttype: The type we are looking for</span>
@@ -154,7 +188,7 @@
 
 <div class="viewcode-block" id="metadata_matcher.find_source">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.find_source">[docs]</a>
-    <span class="k">def</span> <span class="nf">find_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Finds a source identifier within the source.</span>
 <span class="sd">        :param name: The source identifier</span>
 <span class="sd">        :param source: The data source</span>
@@ -168,7 +202,7 @@
     
 <div class="viewcode-block" id="metadata_matcher.find_plain">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.find_plain">[docs]</a>
-    <span class="k">def</span> <span class="nf">find_plain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ttype</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_plain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ttype</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Finds any name within the metadata.</span>
 <span class="sd">        :param name: The name of the attribute</span>
 <span class="sd">        :param ttype: Not used</span>
@@ -196,7 +230,7 @@
   
 <div class="viewcode-block" id="metadata_matcher.match_path">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.match_path">[docs]</a>
-    <span class="k">def</span> <span class="nf">match_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">split_path</span><span class="p">,</span> <span class="n">nodepath</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">match_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">split_path</span><span class="p">,</span> <span class="n">nodepath</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Matches the paths</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">node_split_path</span> <span class="o">=</span> <span class="n">nodepath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
@@ -207,9 +241,38 @@
         <span class="k">return</span> <span class="n">result</span></div>
 
 
+<div class="viewcode-block" id="metadata_matcher.find_group_nodes">
+<a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.find_group_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_group_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+        <span class="n">anchored</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+        <span class="n">segments</span> <span class="o">=</span> <span class="p">(</span><span class="n">path</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">anchored</span> <span class="k">else</span> <span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">root</span><span class="p">()</span><span class="o">.</span><span class="n">children</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">anchored</span><span class="p">:</span>
+                <span class="n">_collect_group_ends</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">_collect_group_ends_anywhere</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+<div class="viewcode-block" id="metadata_matcher.group">
+<a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">wrapped_inner</span><span class="p">):</span>
+        <span class="n">inner_xpr</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">unwrap_json</span><span class="p">(</span><span class="n">wrapped_inner</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_group_nodes</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="n">saved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">meta</span> <span class="o">=</span> <span class="n">_scoped_metadata</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">node</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">inner_xpr</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="kc">True</span>
+            <span class="k">finally</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">meta</span> <span class="o">=</span> <span class="n">saved</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
 <div class="viewcode-block" id="metadata_matcher.in_">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.in_">[docs]</a>
-    <span class="k">def</span> <span class="nf">in_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">in_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Matches if items in lhs exists in the rhs.</span>
 <span class="sd">        :param lhs: Left hand side which is a list of values</span>
 <span class="sd">        :param rhs: Right hand side which is matched against</span>
@@ -221,7 +284,7 @@
 
 <div class="viewcode-block" id="metadata_matcher.notin">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.notin">[docs]</a>
-    <span class="k">def</span> <span class="nf">notin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">notin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Matches if items in lhs exists in the rhs.</span>
 <span class="sd">        :param lhs: Left hand side which is a list of values</span>
 <span class="sd">        :param rhs: Right hand side which is matched against</span>
@@ -232,13 +295,13 @@
 
 <div class="viewcode-block" id="metadata_matcher.eq">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.eq">[docs]</a>
-    <span class="k">def</span> <span class="nf">eq</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eq</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">operator</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="metadata_matcher.and_">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.and_">[docs]</a>
-    <span class="k">def</span> <span class="nf">and_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">and_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks if all values evaluates to True</span>
 <span class="sd">        :return: True or False</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -247,7 +310,7 @@
 
 <div class="viewcode-block" id="metadata_matcher.or_">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.or_">[docs]</a>
-    <span class="k">def</span> <span class="nf">or_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">or_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks if at least one of values evaluates to True</span>
 <span class="sd">        :return: True or False</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -256,7 +319,7 @@
 
 <div class="viewcode-block" id="metadata_matcher.like">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.like">[docs]</a>
-    <span class="k">def</span> <span class="nf">like</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">like</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Matches against a \*-pattern.</span>
 <span class="sd">        :param lhs: Left hand side which is a list of value</span>
 <span class="sd">        :param rhs: Right hand side which is pattern</span>
@@ -275,7 +338,7 @@
     <span class="c1">#Synchronize!!!</span>
 <div class="viewcode-block" id="metadata_matcher.match">
 <a class="viewcode-back" href="../../../api/bexchange.matching.html#bexchange.matching.metadata_matcher.metadata_matcher.match">[docs]</a>
-    <span class="k">def</span> <span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">xpr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">xpr</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Matches the metadata against the expression. Synchronized.</span>
 <span class="sd">        :param metadata: The metadata to be matched against</span>
 <span class="sd">        :param xpr: The expression matched against</span>
@@ -283,12 +346,14 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">lock</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="o">.</span><span class="n">add_procedure</span><span class="p">(</span><span class="s2">&quot;attr&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="o">.</span><span class="n">add_procedure</span><span class="p">(</span><span class="s2">&quot;group&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">group</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">meta</span> <span class="o">=</span> <span class="n">metadata</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">xpr</span><span class="p">);</span>
                 <span class="k">return</span> <span class="n">result</span>
             <span class="k">finally</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="o">.</span><span class="n">add_procedure</span><span class="p">(</span><span class="s2">&quot;attr&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="o">.</span><span class="n">add_procedure</span><span class="p">(</span><span class="s2">&quot;group&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">meta</span> <span class="o">=</span> <span class="kc">None</span></div>
 </div>
 
@@ -299,9 +364,9 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -309,13 +374,13 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -331,7 +396,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2022, Anders Henja.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>
