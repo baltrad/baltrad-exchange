@@ -31,6 +31,40 @@ from baltrad.bdbcommon import expr
 from baltrad.bdbcommon.oh5 import (
     Source,
 )
+from baltrad.bdbcommon.oh5.node import NodeIterator
+
+def _kind_matches(name, segment):
+    if name == segment:
+        return True
+    return name.startswith(segment) and name[len(segment):].isdigit()
+
+def _collect_group_ends(node, segments, idx, out):
+    if not _kind_matches(node.name, segments[idx]):
+        return
+    if idx + 1 == len(segments):
+        out.append(node)
+        return
+    for child in node.children():
+        _collect_group_ends(child, segments, idx + 1, out)
+
+def _collect_group_ends_anywhere(node, segments, out):
+    _collect_group_ends(node, segments, 0, out)
+    for child in node.children():
+        _collect_group_ends_anywhere(child, segments, out)
+
+class _scoped_metadata:
+    def __init__(self, metadata, node):
+        self._metadata = metadata
+        self._node = node
+
+    def root(self):
+        return self._node
+
+    def iternodes(self):
+        return NodeIterator(self._node)
+
+    def __getattr__(self, name):
+        return getattr(self._metadata, name)
 
 ##
 # Used for matching metadata against an expression
@@ -152,6 +186,29 @@ class metadata_matcher:
             result = split_path == node_split_path[from_index:]
         return result
 
+    def find_group_nodes(self, path):
+        anchored = path.startswith("/")
+        segments = (path[1:] if anchored else path).split("/")
+        out = []
+        for child in self.meta.root().children():
+            if anchored:
+                _collect_group_ends(child, segments, 0, out)
+            else:
+                _collect_group_ends_anywhere(child, segments, out)
+        return out
+
+    def group(self, path, wrapped_inner):
+        inner_xpr = expr.unwrap_json(wrapped_inner)
+        for node in self.find_group_nodes(path):
+            saved = self.meta
+            self.meta = _scoped_metadata(saved, node)
+            try:
+                if self.evaluator.evaluate(inner_xpr):
+                    return True
+            finally:
+                self.meta = saved
+        return False
+
     def in_(self, lhs, rhs):
         """Matches if items in lhs exists in the rhs.
         :param lhs: Left hand side which is a list of values
@@ -208,11 +265,13 @@ class metadata_matcher:
         """
         with self.lock:
             self.evaluator.add_procedure("attr", self.find_value)
+            self.evaluator.add_procedure("group", self.group)
             self.meta = metadata
             try:
                 result = self.evaluator.evaluate(xpr);
                 return result
             finally:
                 self.evaluator.add_procedure("attr", None)
+                self.evaluator.add_procedure("group", None)
                 self.meta = None
         

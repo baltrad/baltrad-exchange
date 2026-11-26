@@ -452,3 +452,163 @@ class test_matcher(unittest.TestCase):
         ifilter = self._manager.from_value(v)
 
         self.assertEqual(False, self._matcher.match(meta, ifilter.to_xpr()))
+    def _create_two_scan_pvol(self):
+        meta = Metadata()
+        meta.add_node("/", Group("dataset1"))
+        meta.add_node("/dataset1", Group("where"))
+        meta.add_node("/dataset1/where", Attribute("elangle", 0.5))
+        meta.add_node("/dataset1", Group("how"))
+        meta.add_node("/dataset1/how", Attribute("NI", 100.0))
+        meta.add_node("/", Group("dataset2"))
+        meta.add_node("/dataset2", Group("where"))
+        meta.add_node("/dataset2/where", Attribute("elangle", 1.0))
+        meta.add_node("/dataset2", Group("how"))
+        meta.add_node("/dataset2/how", Attribute("NI", 200.0))
+        return meta
+
+    def test_group_filter_same_group_matches(self):
+        meta = self._create_two_scan_pvol()
+
+        v = {"filter_type": "group_filter", "path": "dataset",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "where/elangle", "operation": "in", "value_type": "double", "value": [0.5]},
+                 {"filter_type": "attribute_filter", "name": "how/NI", "operation": "in", "value_type": "double", "value": [100.0]}
+             ]}}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(True, self._matcher.match(meta, ifilter.to_xpr()))
+
+    def test_group_filter_rejects_cross_group_match(self):
+        meta = self._create_two_scan_pvol()
+
+        v = {"filter_type": "group_filter", "path": "dataset",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "where/elangle", "operation": "in", "value_type": "double", "value": [0.5]},
+                 {"filter_type": "attribute_filter", "name": "how/NI", "operation": "in", "value_type": "double", "value": [200.0]}
+             ]}}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(False, self._matcher.match(meta, ifilter.to_xpr()))
+
+    def test_without_group_filter_cross_group_false_positive(self):
+        meta = self._create_two_scan_pvol()
+
+        v = {"filter_type": "and_filter", "value": [
+            {"filter_type": "attribute_filter", "name": "where/elangle", "operation": "in", "value_type": "double", "value": [0.5]},
+            {"filter_type": "attribute_filter", "name": "how/NI", "operation": "in", "value_type": "double", "value": [200.0]}
+        ]}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(True, self._matcher.match(meta, ifilter.to_xpr()))
+
+    def _create_pvol(self):
+        meta = Metadata()
+        meta.add_node("/", Group("what"))
+        meta.add_node("/what", Attribute("object", "PVOL"))
+        meta.add_node("/", Group("dataset1"))
+        meta.add_node("/dataset1", Group("where"))
+        meta.add_node("/dataset1/where", Attribute("elangle", 0.5))
+        meta.add_node("/dataset1", Group("how"))
+        meta.add_node("/dataset1/how", Attribute("NI", 100.0))
+        return meta
+
+    def _create_scan(self):
+        meta = Metadata()
+        meta.add_node("/", Group("what"))
+        meta.add_node("/what", Attribute("object", "SCAN"))
+        meta.add_node("/", Group("dataset1"))
+        meta.add_node("/dataset1", Group("where"))
+        meta.add_node("/dataset1/where", Attribute("elangle", 0.5))
+        meta.add_node("/dataset1", Group("how"))
+        meta.add_node("/dataset1/how", Attribute("NI", 100.0))
+        return meta
+
+    def test_group_filter_matches_both_volume_and_scan_without_object_constraint(self):
+        pvol = self._create_pvol()
+        scan = self._create_scan()
+
+        v = {"filter_type": "group_filter", "path": "dataset",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "where/elangle", "operation": "in", "value_type": "double", "value": [0.5]},
+                 {"filter_type": "attribute_filter", "name": "how/NI", "operation": "in", "value_type": "double", "value": [100.0]}
+             ]}}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(True, self._matcher.match(pvol, ifilter.to_xpr()))
+        self.assertEqual(True, self._matcher.match(scan, ifilter.to_xpr()))
+
+    def test_group_filter_with_object_constraint_matches_only_scan(self):
+        pvol = self._create_pvol()
+        scan = self._create_scan()
+
+        v = {"filter_type": "and_filter", "value": [
+            {"filter_type": "attribute_filter", "name": "what/object", "operation": "=", "value_type": "string", "value": ["SCAN"]},
+            {"filter_type": "group_filter", "path": "dataset",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "where/elangle", "operation": "in", "value_type": "double", "value": [0.5]},
+                 {"filter_type": "attribute_filter", "name": "how/NI", "operation": "in", "value_type": "double", "value": [100.0]}
+             ]}}
+        ]}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(True, self._matcher.match(scan, ifilter.to_xpr()))
+        self.assertEqual(False, self._matcher.match(pvol, ifilter.to_xpr()))
+
+    def _create_pvol_with_two_parameters(self):
+        meta = Metadata()
+        meta.add_node("/", Group("dataset1"))
+        meta.add_node("/dataset1", Group("data1"))
+        meta.add_node("/dataset1/data1", Group("what"))
+        meta.add_node("/dataset1/data1/what", Attribute("quantity", "DBZH"))
+        meta.add_node("/dataset1/data1", Group("how"))
+        meta.add_node("/dataset1/data1/how", Attribute("task", "X"))
+        meta.add_node("/dataset1", Group("data2"))
+        meta.add_node("/dataset1/data2", Group("what"))
+        meta.add_node("/dataset1/data2/what", Attribute("quantity", "TH"))
+        meta.add_node("/dataset1/data2", Group("how"))
+        meta.add_node("/dataset1/data2/how", Attribute("task", "Y"))
+        return meta
+
+    def test_group_filter_on_parameter_level_matches_same_parameter(self):
+        meta = self._create_pvol_with_two_parameters()
+
+        v = {"filter_type": "group_filter", "path": "dataset/data",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "what/quantity", "operation": "in", "value_type": "string", "value": ["DBZH"]},
+                 {"filter_type": "attribute_filter", "name": "how/task", "operation": "in", "value_type": "string", "value": ["X"]}
+             ]}}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(True, self._matcher.match(meta, ifilter.to_xpr()))
+
+    def test_group_filter_on_parameter_level_rejects_cross_parameter_match(self):
+        meta = self._create_pvol_with_two_parameters()
+
+        v = {"filter_type": "group_filter", "path": "dataset/data",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "what/quantity", "operation": "in", "value_type": "string", "value": ["DBZH"]},
+                 {"filter_type": "attribute_filter", "name": "how/task", "operation": "in", "value_type": "string", "value": ["Y"]}
+             ]}}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(False, self._matcher.match(meta, ifilter.to_xpr()))
+
+    def test_group_filter_on_dataset_level_is_too_coarse_for_parameter_correlation(self):
+        meta = self._create_pvol_with_two_parameters()
+
+        v = {"filter_type": "group_filter", "path": "dataset",
+             "value": {"filter_type": "and_filter", "value": [
+                 {"filter_type": "attribute_filter", "name": "what/quantity", "operation": "in", "value_type": "string", "value": ["DBZH"]},
+                 {"filter_type": "attribute_filter", "name": "how/task", "operation": "in", "value_type": "string", "value": ["Y"]}
+             ]}}
+
+        ifilter = self._manager.from_value(v)
+
+        self.assertEqual(True, self._matcher.match(meta, ifilter.to_xpr()))

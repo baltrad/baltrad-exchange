@@ -319,6 +319,30 @@ class always_filter(node_filter):
         """
         return True
 
+class group_filter(node_filter):
+    def __init__(self, path, inner):
+        self.filter_type = self.name_repr()
+        self.path = path
+        self.value = inner
+
+    @classmethod
+    def name_repr(cls):
+        return "group_filter"
+
+    @classmethod
+    def from_value(cls, value, manager):
+        if not isinstance(value, dict):
+            raise Exception("Value to group_filter must be a dict")
+        if "path" not in value or "value" not in value:
+            raise Exception("group_filter must contain path and value")
+        return group_filter(value["path"], manager.from_value(value["value"]))
+
+    def __repr__(self):
+        return 'group_filter{"path":"%s", "value":%s}'%(self.path, repr(self.value))
+
+    def to_xpr(self):
+        return [expr.symbol("group"), self.path, expr.wrap_json(self.value.to_xpr())]
+
 class filter_manager:
     """The filter manager is used to create a filter from a dictionary or json entry
     """
@@ -331,6 +355,7 @@ class filter_manager:
         self.filters[or_filter.name_repr()] = or_filter.from_value
         self.filters[not_filter.name_repr()] = not_filter.from_value
         self.filters[always_filter.name_repr()] = always_filter.from_value
+        self.filters[group_filter.name_repr()] = group_filter.from_value
 
     def from_value(self, value):
         """Creates a object from a dictionary if it can be parsed
