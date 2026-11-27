@@ -153,7 +153,7 @@ class publisher(publishers.standard_publisher):
         
         buffer_to_publish = bytearray(payload_hmac + b_payload)
 
-        logger.info("zmq: publishing file '%s', ID:'%s'" % (filename.strip(), util.create_fileid_from_meta(meta)))
+        logger.info("zmq: publishing file '%s', ID:'%s'" % (filename.strip('\0'), util.create_fileid_from_meta(meta)))
 
         self._socket.send(buffer_to_publish)
 

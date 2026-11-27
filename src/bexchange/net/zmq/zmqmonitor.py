@@ -328,6 +328,7 @@ class zmqmonitor(object):
             hmacstr = "HMAC NOT OK!"
         logger.info("File arrived: %s, %s"%(fname, hmacstr))
 
+        values = {"source": None, "datetime": None, "object_type": None, "elangle": None, "quantities": None}
         file_valid = False
         if hmacOk:
             with self.create_named_temporary_file() as tmp:
